@@ -1,0 +1,28 @@
+@using System.Globalization
+@inject ISettingsService Settings
+@{
+    var isRtl = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var brandName = await Settings.GetAsync(SiteSetting.Keys.BrandName, "لمعة رمل");
+    var brandLatin = await Settings.GetAsync(SiteSetting.Keys.BrandLatinName, "Lam3et Raml");
+}
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — @brandName</title>
+    <link rel="stylesheet" href="~/fonts/fonts.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="auth-body">
+    <main class="auth-card">
+        <div class="auth-brand">
+            <span class="adm__brand-ar">@brandName</span>
+            <span class="adm__brand-lat">@brandLatin</span>
+        </div>
+        @RenderBody()
+    </main>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

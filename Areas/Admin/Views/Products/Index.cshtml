@@ -1,0 +1,84 @@
+@model List<Product>
+@{
+    ViewData["Title"] = L["admin.nav.products"].Value;
+    var search = ViewData["Search"] as string;
+    var status = ViewData["Status"] as string;
+    var page = (int)(ViewData["Page"] ?? 1);
+    var pages = (int)(ViewData["Pages"] ?? 1);
+    var total = (int)(ViewData["Total"] ?? 0);
+}
+
+<div class="toolbar">
+    <form method="get" class="toolbar__search">
+        <input type="search" name="search" value="@search" placeholder="@L["admin.search"]" />
+        <select name="status">
+            <option value="">@L["common.all"]</option>
+            <option value="published" selected="@(status == "published")">@L["admin.table.published"]</option>
+            <option value="draft" selected="@(status == "draft")">@L["admin.product.hide"]</option>
+        </select>
+        <button class="btn btn--tiny" type="submit">@L["admin.search"]</button>
+    </form>
+    <a class="btn btn--solid" asp-area="Admin" asp-controller="Products" asp-action="Create">+ @L["admin.quick.newProduct"]</a>
+</div>
+
+<p class="muted">@total @L["common.piece"]</p>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@L["admin.table.image"]</th>
+                <th>@L["admin.table.name"]</th>
+                <th>@L["admin.table.category"]</th>
+                <th>@L["admin.table.price"]</th>
+                <th>@L["admin.table.status"]</th>
+                <th>@L["admin.table.actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td><img class="thumb" src="@product.PrimaryImageUrl" alt="" width="56" height="70" /></td>
+                    <td>
+                        <strong>@product.Name</strong>
+                        <div class="muted">@product.NameEn</div>
+                        <div class="muted mono">/@product.Slug</div>
+                    </td>
+                    <td>@product.Category?.Name</td>
+                    <td>@product.BasePrice.ToString("N0")</td>
+                    <td>
+                        <span class="tag @(product.IsPublished ? "tag--ok" : "tag--off")">@(product.IsPublished ? L["admin.table.published"].Value : L["admin.product.hide"].Value)</span>
+                        @if (product.IsFeatured) { <span class="tag">@L["admin.table.featured"]</span> }
+                    </td>
+                    <td class="actions">
+                        <a class="btn btn--tiny" asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@product.Id">@L["common.edit"]</a>
+                        <form method="post" asp-area="Admin" asp-controller="Products" asp-action="TogglePublish" asp-route-id="@product.Id">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn--tiny" type="submit">@(product.IsPublished ? L["admin.product.hide"].Value : L["admin.product.show"].Value)</button>
+                        </form>
+                        <form method="post" asp-area="Admin" asp-controller="Products" asp-action="ToggleFeatured" asp-route-id="@product.Id">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn--tiny" type="submit">★</button>
+                        </form>
+                        <form method="post" asp-area="Admin" asp-controller="Products" asp-action="Delete" asp-route-id="@product.Id" data-confirm="@L["admin.confirmDelete"]">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn--tiny btn--danger" type="submit">@L["common.delete"]</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (pages > 1)
+{
+    <nav class="pager">
+        @for (var i = 1; i <= pages; i++)
+        {
+            <a class="@(i == page ? "is-on" : "")" asp-area="Admin" asp-controller="Products" asp-action="Index"
+               asp-route-page="@i" asp-route-search="@search" asp-route-status="@status">@i</a>
+        }
+    </nav>
+}

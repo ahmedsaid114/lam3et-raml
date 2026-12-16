@@ -1,0 +1,59 @@
+@model Order
+@{
+    ViewData["Title"] = L["success.title"].Value;
+    var whatsappUrl = ViewData["WhatsAppUrl"] as string;
+}
+
+<section class="section">
+    <div class="shell shell--narrow success">
+        <div class="success__mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15 25l6 6 12-13" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <h1>@L["success.title"]</h1>
+        <p>@string.Format(L["success.thanks"].Value, Model.CustomerName)</p>
+
+        <div class="success__card">
+            <div class="success__row">
+                <span>@L["success.number"]</span>
+                <strong class="mono">@Model.OrderNumber</strong>
+            </div>
+            <div class="success__row">
+                <span>@L["common.total"]</span>
+                <strong>@Model.Total.ToString("N0") @L["common.currency"]</strong>
+            </div>
+            <div class="success__row">
+                <span>@L["common.deposit"] @Model.DepositPercent%</span>
+                <strong>@Model.DepositAmount.ToString("N0") @L["common.currency"]</strong>
+            </div>
+            <ul class="mini-lines">
+                @foreach (var item in Model.Items)
+                {
+                    <li>
+                        <img src="@(item.ImageUrl ?? "/images/site/placeholder.svg")" alt="" width="64" height="80" />
+                        <div>
+                            <strong>@item.ProductName</strong>
+                            <span>@item.SizeLabel · @item.Quantity × @item.UnitPrice.ToString("N0") @L["common.currency"]</span>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(whatsappUrl))
+        {
+            <a class="btn btn--solid btn--lg" href="@whatsappUrl" target="_blank" rel="noopener">@L["success.whatsapp"]</a>
+            <p class="muted">@L["success.whatsapp.note"]</p>
+        }
+        <p class="muted">@L["success.track"]</p>
+        <a class="link-more" asp-controller="Track" asp-action="Index">@L["nav.track"] <span aria-hidden="true">←</span></a>
+    </div>
+</section>
+
+@section Scripts {
+    @if (!string.IsNullOrWhiteSpace(whatsappUrl))
+    {
+        <script>
+            setTimeout(function () { window.open('@whatsappUrl', '_blank'); }, 900);
+        </script>
+    }
+}

@@ -1,0 +1,69 @@
+@model Category
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? L["admin.category.new"].Value : L["admin.category.edit"].Value;
+}
+
+<form method="post" enctype="multipart/form-data" class="form-grid"
+      asp-area="Admin" asp-controller="Categories" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id">
+    @Html.AntiForgeryToken()
+    <div class="form-main">
+        <section class="panel">
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="Name">@L["admin.category.name.ar"]</label>
+                    <input asp-for="Name" dir="rtl" />
+                </div>
+                <div class="field">
+                    <label asp-for="NameEn">@L["admin.category.name.en"]</label>
+                    <input asp-for="NameEn" dir="ltr" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="ShortDescription">@L["admin.category.short.ar"]</label>
+                    <textarea asp-for="ShortDescription" rows="2" dir="rtl"></textarea>
+                </div>
+                <div class="field">
+                    <label asp-for="ShortDescriptionEn">@L["admin.category.short.en"]</label>
+                    <textarea asp-for="ShortDescriptionEn" rows="2" dir="ltr"></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="Description">@L["admin.category.desc.ar"]</label>
+                    <textarea asp-for="Description" rows="4" dir="rtl"></textarea>
+                </div>
+                <div class="field">
+                    <label asp-for="DescriptionEn">@L["admin.category.desc.en"]</label>
+                    <textarea asp-for="DescriptionEn" rows="4" dir="ltr"></textarea>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <aside class="form-side">
+        <section class="panel">
+            <div class="field">
+                <label>@L["admin.category.image"]</label>
+                @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+                {
+                    <img class="thumb thumb--lg" src="@Model.ImageUrl" alt="" />
+                }
+                <input type="file" name="image" accept="image/*" data-image-input />
+                <div class="preview" data-preview hidden></div>
+            </div>
+            <div class="field">
+                <label asp-for="IconKey">Icon</label>
+                <input asp-for="IconKey" dir="ltr" />
+            </div>
+            <div class="field">
+                <label asp-for="SortOrder">@L["admin.category.sort"]</label>
+                <input asp-for="SortOrder" type="number" />
+            </div>
+            <label class="check"><input asp-for="IsActive" /><span>@L["admin.category.active"]</span></label>
+        </section>
+        <button class="btn btn--solid btn--block btn--lg" type="submit">@L["common.save"]</button>
+        <a class="btn btn--block" asp-area="Admin" asp-controller="Categories" asp-action="Index">@L["common.cancel"]</a>
+    </aside>
+</form>

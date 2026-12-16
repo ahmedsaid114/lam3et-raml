@@ -1,0 +1,26 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = L["auth.login.title"].Value;
+}
+<h1 class="auth-title">@L["auth.login.title"]</h1>
+<form method="post" asp-area="Identity" asp-controller="Account" asp-action="Login" class="auth-form">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ReturnUrl" />
+    @if (ViewData.ModelState[string.Empty]?.Errors.Count > 0)
+    {
+        <div class="form-error">@L["auth.invalid"]</div>
+    }
+    <div class="field">
+        <label asp-for="Email">@L["auth.email"]</label>
+        <input asp-for="Email" dir="ltr" autocomplete="username" />
+        <span asp-validation-for="Email" class="field__error"></span>
+    </div>
+    <div class="field">
+        <label asp-for="Password">@L["auth.password"]</label>
+        <input asp-for="Password" dir="ltr" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="field__error"></span>
+    </div>
+    <label class="check"><input asp-for="RememberMe" /><span>@L["auth.remember"]</span></label>
+    <button class="btn btn--solid btn--block btn--lg" type="submit">@L["auth.login"]</button>
+    <a class="auth-back" asp-area="" asp-controller="Home" asp-action="Index">@L["auth.back"]</a>
+</form>

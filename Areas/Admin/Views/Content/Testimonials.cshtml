@@ -1,0 +1,69 @@
+@model List<Testimonial>
+@{
+    ViewData["Title"] = L["admin.content.testimonials"].Value;
+}
+
+<nav class="tabs">
+    <a asp-area="Admin" asp-controller="Content" asp-action="Slides">@L["admin.content.slides"]</a>
+    <a asp-area="Admin" asp-controller="Content" asp-action="Process">@L["admin.content.process"]</a>
+    <a asp-area="Admin" asp-controller="Content" asp-action="Faqs">@L["admin.content.faqs"]</a>
+    <a class="is-on" asp-area="Admin" asp-controller="Content" asp-action="Testimonials">@L["admin.content.testimonials"]</a>
+</nav>
+
+<p class="muted">@L["admin.settings.hint"]</p>
+
+<div class="content-grid">
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>@L["admin.table.name"]</th><th>@L["admin.table.status"]</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.Name</strong>
+                            <div class="muted">@item.Body</div>
+                        </td>
+                        <td><span class="tag @(item.IsPublished ? "tag--ok" : "tag--off")">@(item.IsPublished ? L["admin.table.published"].Value : L["admin.product.hide"].Value)</span></td>
+                        <td class="actions">
+                            <a class="btn btn--tiny" asp-area="Admin" asp-controller="Content" asp-action="Testimonials" asp-route-edit="@item.Id">@L["common.edit"]</a>
+                            <form method="post" asp-area="Admin" asp-controller="Content" asp-action="DeleteTestimonial" asp-route-id="@item.Id" data-confirm="@L["admin.confirmDelete"]">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn--tiny btn--danger" type="submit">@L["common.delete"]</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @{
+        var editId = (int?)ViewData["EditId"] ?? 0;
+        var current = Model.FirstOrDefault(t => t.Id == editId) ?? new Testimonial { IsPublished = true, Rating = 5 };
+    }
+    <form class="panel" method="post" asp-area="Admin" asp-controller="Content" asp-action="SaveTestimonial">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@current.Id" />
+        <header class="panel__head"><h2>@(current.Id > 0 ? L["common.edit"].Value : L["admin.content.add"].Value)</h2></header>
+        <div class="form-row">
+            <div class="field"><label>@L["admin.table.name"] (AR)</label><input name="Name" value="@current.Name" dir="rtl" required /></div>
+            <div class="field"><label>@L["admin.table.name"] (EN)</label><input name="NameEn" value="@current.NameEn" dir="ltr" /></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label>@L["checkout.city"] (AR)</label><input name="City" value="@current.City" dir="rtl" /></div>
+            <div class="field"><label>@L["checkout.city"] (EN)</label><input name="CityEn" value="@current.CityEn" dir="ltr" /></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label>Review (AR)</label><textarea name="Body" rows="3" dir="rtl">@current.Body</textarea></div>
+            <div class="field"><label>Review (EN)</label><textarea name="BodyEn" rows="3" dir="ltr">@current.BodyEn</textarea></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label>@L["product.size"] (AR)</label><input name="ProductName" value="@current.ProductName" dir="rtl" /></div>
+            <div class="field"><label>@L["product.size"] (EN)</label><input name="ProductNameEn" value="@current.ProductNameEn" dir="ltr" /></div>
+        </div>
+        <div class="field"><label>@L["admin.content.testimonials"] (1-5)</label><input name="Rating" type="number" min="1" max="5" value="@current.Rating" /></div>
+        <label class="check"><input type="checkbox" name="IsPublished" value="true" @(current.IsPublished ? "checked" : "") /><span>@L["admin.table.published"]</span></label>
+        <button class="btn btn--solid btn--block" type="submit">@L["common.save"]</button>
+    </form>
+</div>

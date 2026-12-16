@@ -1,0 +1,29 @@
+@model Product
+@{
+    var images = Model.Images.OrderBy(i => i.SortOrder).ToList();
+    var primary = images.FirstOrDefault()?.Url ?? "/images/site/placeholder.svg";
+    var secondary = images.Skip(1).FirstOrDefault()?.Url ?? primary;
+    var price = Model.Sizes.Count > 0 ? Model.Sizes.Min(s => s.Price) : Model.BasePrice;
+}
+<article class="card" data-tilt>
+    <a class="card__media" asp-controller="Product" asp-action="Details" asp-route-slug="@Model.Slug" tabindex="-1" aria-hidden="true">
+        <img class="card__img card__img--front" src="@primary" alt="@Model.LocalizedName()" loading="lazy" width="800" height="1000" />
+        <img class="card__img card__img--back" src="@secondary" alt="" loading="lazy" width="800" height="1000" />
+        <span class="card__sheen" aria-hidden="true"></span>
+        @if (Model.IsFeatured)
+        {
+            <span class="badge">@L["admin.table.featured"]</span>
+        }
+    </a>
+    <div class="card__body">
+        <span class="card__cat">@Model.Category?.LocalizedName()</span>
+        <h3 class="card__title">
+            <a asp-controller="Product" asp-action="Details" asp-route-slug="@Model.Slug">@Model.LocalizedName()</a>
+        </h3>
+        <p class="card__desc">@Model.LocalizedShortDescription()</p>
+        <div class="card__foot">
+            <span class="price"><span class="price__label">@L["common.from"]</span> @price.ToString("N0") @L["common.currency"]</span>
+            <a class="card__link" asp-controller="Product" asp-action="Details" asp-route-slug="@Model.Slug">@L["common.details"] <span aria-hidden="true">←</span></a>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,1063 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="nav.home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="nav.shop" xml:space="preserve">
+    <value>Shop</value>
+  </data>
+  <data name="nav.categories" xml:space="preserve">
+    <value>Collections</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="nav.process" xml:space="preserve">
+    <value>The process</value>
+  </data>
+  <data name="nav.faq" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="nav.contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="nav.track" xml:space="preserve">
+    <value>Track order</value>
+  </data>
+  <data name="nav.cart" xml:space="preserve">
+    <value>Cart</value>
+  </data>
+  <data name="nav.login" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="nav.menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="lang.switch" xml:space="preserve">
+    <value>العربية</value>
+  </data>
+  <data name="lang.label" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="common.from" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="common.currency" xml:space="preserve">
+    <value>EGP</value>
+  </data>
+  <data name="common.addToCart" xml:space="preserve">
+    <value>Add to cart</value>
+  </data>
+  <data name="common.viewAll" xml:space="preserve">
+    <value>View all</value>
+  </data>
+  <data name="common.details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="common.search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="common.searchPlaceholder" xml:space="preserve">
+    <value>Search for a piece…</value>
+  </data>
+  <data name="common.sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="common.sort.featured" xml:space="preserve">
+    <value>Featured first</value>
+  </data>
+  <data name="common.sort.newest" xml:space="preserve">
+    <value>Newest</value>
+  </data>
+  <data name="common.sort.priceAsc" xml:space="preserve">
+    <value>Price: low to high</value>
+  </data>
+  <data name="common.sort.priceDesc" xml:space="preserve">
+    <value>Price: high to low</value>
+  </data>
+  <data name="common.all" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="common.empty" xml:space="preserve">
+    <value>Nothing found</value>
+  </data>
+  <data name="common.optional" xml:space="preserve">
+    <value>optional</value>
+  </data>
+  <data name="common.total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="common.subtotal" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="common.shipping" xml:space="preserve">
+    <value>Shipping</value>
+  </data>
+  <data name="common.free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="common.deposit" xml:space="preserve">
+    <value>Deposit</value>
+  </data>
+  <data name="common.quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="common.continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="common.back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="common.save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="common.cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="common.delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="common.edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="common.add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="common.close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="common.yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="common.no" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="common.piece" xml:space="preserve">
+    <value>piece</value>
+  </data>
+  <data name="home.featured.title" xml:space="preserve">
+    <value>Featured pieces</value>
+  </data>
+  <data name="home.featured.sub" xml:space="preserve">
+    <value>Every piece is poured by hand, so no two are alike.</value>
+  </data>
+  <data name="home.categories.title" xml:space="preserve">
+    <value>Collections</value>
+  </data>
+  <data name="home.categories.sub" xml:space="preserve">
+    <value>Six collections, each with its own story.</value>
+  </data>
+  <data name="home.process.title" xml:space="preserve">
+    <value>How a piece is made</value>
+  </data>
+  <data name="home.process.sub" xml:space="preserve">
+    <value>From the first pour to the final polish, every step is done by hand.</value>
+  </data>
+  <data name="home.testimonials.title" xml:space="preserve">
+    <value>What customers say</value>
+  </data>
+  <data name="home.testimonials.sub" xml:space="preserve">
+    <value>From people who live with their pieces.</value>
+  </data>
+  <data name="home.faq.title" xml:space="preserve">
+    <value>Common questions</value>
+  </data>
+  <data name="home.cta.title" xml:space="preserve">
+    <value>Want a piece made for you?</value>
+  </data>
+  <data name="home.cta.body" xml:space="preserve">
+    <value>Send us the idea, the size and the colour, and we will come back with a design and a price.</value>
+  </data>
+  <data name="home.cta.button" xml:space="preserve">
+    <value>Message us on WhatsApp</value>
+  </data>
+  <data name="home.stats.products" xml:space="preserve">
+    <value>pieces in the shop</value>
+  </data>
+  <data name="home.stats.categories" xml:space="preserve">
+    <value>collections</value>
+  </data>
+  <data name="home.stats.handmade" xml:space="preserve">
+    <value>made entirely by hand</value>
+  </data>
+  <data name="home.about.link" xml:space="preserve">
+    <value>More about the studio</value>
+  </data>
+  <data name="home.scroll" xml:space="preserve">
+    <value>Scroll</value>
+  </data>
+  <data name="home.latest.title" xml:space="preserve">
+    <value>New in</value>
+  </data>
+  <data name="shop.title" xml:space="preserve">
+    <value>Shop</value>
+  </data>
+  <data name="shop.results" xml:space="preserve">
+    <value>{0} pieces</value>
+  </data>
+  <data name="shop.filter.all" xml:space="preserve">
+    <value>All collections</value>
+  </data>
+  <data name="shop.empty.title" xml:space="preserve">
+    <value>Nothing here yet</value>
+  </data>
+  <data name="shop.empty.body" xml:space="preserve">
+    <value>Try another collection or browse everything.</value>
+  </data>
+  <data name="shop.searchLabel" xml:space="preserve">
+    <value>Search the shop</value>
+  </data>
+  <data name="product.size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="product.color" xml:space="preserve">
+    <value>Colour</value>
+  </data>
+  <data name="product.engraving" xml:space="preserve">
+    <value>Engraving</value>
+  </data>
+  <data name="product.engraving.placeholder" xml:space="preserve">
+    <value>Write the name or date…</value>
+  </data>
+  <data name="product.photoAddOn" xml:space="preserve">
+    <value>Add a photo to the piece</value>
+  </data>
+  <data name="product.photoAddOn.price" xml:space="preserve">
+    <value>+ {0} EGP</value>
+  </data>
+  <data name="product.deposit.note" xml:space="preserve">
+    <value>{0}% deposit = {1} to start</value>
+  </data>
+  <data name="product.total.estimated" xml:space="preserve">
+    <value>Estimated total</value>
+  </data>
+  <data name="product.materials" xml:space="preserve">
+    <value>Materials</value>
+  </data>
+  <data name="product.care" xml:space="preserve">
+    <value>Care</value>
+  </data>
+  <data name="product.description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="product.related" xml:space="preserve">
+    <value>You may also like</value>
+  </data>
+  <data name="product.added" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="product.customize.title" xml:space="preserve">
+    <value>Design your piece</value>
+  </data>
+  <data name="product.customize.sub" xml:space="preserve">
+    <value>Pick the details and see the price and deposit instantly.</value>
+  </data>
+  <data name="product.delivery" xml:space="preserve">
+    <value>Made to order after confirmation, delivered in 7 to 14 days.</value>
+  </data>
+  <data name="product.notfound" xml:space="preserve">
+    <value>Piece not found</value>
+  </data>
+  <data name="product.gallery" xml:space="preserve">
+    <value>Piece photos</value>
+  </data>
+  <data name="product.deposit.label" xml:space="preserve">
+    <value>Deposit</value>
+  </data>
+  <data name="cart.title" xml:space="preserve">
+    <value>Your cart</value>
+  </data>
+  <data name="cart.empty.title" xml:space="preserve">
+    <value>Your cart is empty</value>
+  </data>
+  <data name="cart.empty.body" xml:space="preserve">
+    <value>Start in the shop and pick something you like.</value>
+  </data>
+  <data name="cart.empty.cta" xml:space="preserve">
+    <value>Browse the shop</value>
+  </data>
+  <data name="cart.checkout" xml:space="preserve">
+    <value>Checkout</value>
+  </data>
+  <data name="cart.deposit.note" xml:space="preserve">
+    <value>You pay a {0}% deposit ({1}) to confirm; the rest on delivery.</value>
+  </data>
+  <data name="cart.clear" xml:space="preserve">
+    <value>Empty cart</value>
+  </data>
+  <data name="cart.added" xml:space="preserve">
+    <value>Added to your cart</value>
+  </data>
+  <data name="checkout.title" xml:space="preserve">
+    <value>Checkout</value>
+  </data>
+  <data name="checkout.form.title" xml:space="preserve">
+    <value>Your details</value>
+  </data>
+  <data name="checkout.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="checkout.phone" xml:space="preserve">
+    <value>Mobile number</value>
+  </data>
+  <data name="checkout.email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="checkout.city" xml:space="preserve">
+    <value>City / governorate</value>
+  </data>
+  <data name="checkout.address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="checkout.notes" xml:space="preserve">
+    <value>Order notes</value>
+  </data>
+  <data name="checkout.submit" xml:space="preserve">
+    <value>Place order</value>
+  </data>
+  <data name="checkout.summary" xml:space="preserve">
+    <value>Order summary</value>
+  </data>
+  <data name="checkout.note" xml:space="preserve">
+    <value>Your order is saved with us, then WhatsApp opens with the details so you can pay the deposit and confirm.</value>
+  </data>
+  <data name="checkout.agree" xml:space="preserve">
+    <value>By placing the order you agree to the deposit and the delivery window.</value>
+  </data>
+  <data name="success.title" xml:space="preserve">
+    <value>Order received</value>
+  </data>
+  <data name="success.thanks" xml:space="preserve">
+    <value>Thank you {0}, your order is saved.</value>
+  </data>
+  <data name="success.number" xml:space="preserve">
+    <value>Order number</value>
+  </data>
+  <data name="success.whatsapp" xml:space="preserve">
+    <value>Open WhatsApp and confirm</value>
+  </data>
+  <data name="success.whatsapp.note" xml:space="preserve">
+    <value>If WhatsApp did not open, tap the button below.</value>
+  </data>
+  <data name="success.track" xml:space="preserve">
+    <value>You can track the order any time with its number and your mobile.</value>
+  </data>
+  <data name="contact.title" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="contact.intro" xml:space="preserve">
+    <value>A question about a piece, or an idea for one? Write to us.</value>
+  </data>
+  <data name="contact.form.title" xml:space="preserve">
+    <value>Send a message</value>
+  </data>
+  <data name="contact.success" xml:space="preserve">
+    <value>Your message is with us; we will reply soon.</value>
+  </data>
+  <data name="contact.phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="contact.email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="contact.address" xml:space="preserve">
+    <value>Studio</value>
+  </data>
+  <data name="contact.hours" xml:space="preserve">
+    <value>Hours</value>
+  </data>
+  <data name="contact.whatsapp" xml:space="preserve">
+    <value>WhatsApp</value>
+  </data>
+  <data name="track.title" xml:space="preserve">
+    <value>Track your order</value>
+  </data>
+  <data name="track.number" xml:space="preserve">
+    <value>Order number</value>
+  </data>
+  <data name="track.phone" xml:space="preserve">
+    <value>Mobile number</value>
+  </data>
+  <data name="track.submit" xml:space="preserve">
+    <value>Show order</value>
+  </data>
+  <data name="track.status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="track.items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="track.date" xml:space="preserve">
+    <value>Placed</value>
+  </data>
+  <data name="track.notfound" xml:space="preserve">
+    <value>No order matches those details.</value>
+  </data>
+  <data name="faq.title" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="faq.intro" xml:space="preserve">
+    <value>Everything asked before ordering.</value>
+  </data>
+  <data name="about.title" xml:space="preserve">
+    <value>The studio</value>
+  </data>
+  <data name="about.process" xml:space="preserve">
+    <value>How we work</value>
+  </data>
+  <data name="care.title" xml:space="preserve">
+    <value>Caring for resin</value>
+  </data>
+  <data name="care.intro" xml:space="preserve">
+    <value>Resin is tough, but a little care keeps it glossy.</value>
+  </data>
+  <data name="care.1" xml:space="preserve">
+    <value>Wipe with a soft damp cloth, no abrasive cleaners.</value>
+  </data>
+  <data name="care.2" xml:space="preserve">
+    <value>No microwave, no dishwasher, and nothing very hot straight onto the surface.</value>
+  </data>
+  <data name="care.3" xml:space="preserve">
+    <value>Avoid hours of direct sun so the gloss stays as it is.</value>
+  </data>
+  <data name="care.4" xml:space="preserve">
+    <value>If it gets scratched, talk to us and we can repolish it.</value>
+  </data>
+  <data name="footer.about" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="footer.links" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="footer.rights" xml:space="preserve">
+    <value>All rights reserved</value>
+  </data>
+  <data name="footer.made" xml:space="preserve">
+    <value>Handmade in Egypt</value>
+  </data>
+  <data name="footer.credits" xml:space="preserve">
+    <value>Photos from Pexels under a free licence</value>
+  </data>
+  <data name="auth.login.title" xml:space="preserve">
+    <value>Admin sign in</value>
+  </data>
+  <data name="auth.email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="auth.password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="auth.remember" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="auth.login" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="auth.logout" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="auth.invalid" xml:space="preserve">
+    <value>Wrong email or password.</value>
+  </data>
+  <data name="auth.denied" xml:space="preserve">
+    <value>You do not have access to this page.</value>
+  </data>
+  <data name="auth.back" xml:space="preserve">
+    <value>Back to the site</value>
+  </data>
+  <data name="auth.change.title" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="auth.change.current" xml:space="preserve">
+    <value>Current password</value>
+  </data>
+  <data name="auth.change.new" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="auth.change.confirm" xml:space="preserve">
+    <value>Confirm new password</value>
+  </data>
+  <data name="auth.change.submit" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="auth.change.success" xml:space="preserve">
+    <value>Your password was changed.</value>
+  </data>
+  <data name="auth.change.hint" xml:space="preserve">
+    <value>At least 8 characters, with a digit and a lowercase letter.</value>
+  </data>
+  <data name="error.title" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="error.body" xml:space="preserve">
+    <value>Try refreshing; if it keeps happening, contact us.</value>
+  </data>
+  <data name="error.home" xml:space="preserve">
+    <value>Back home</value>
+  </data>
+  <data name="val.name.required" xml:space="preserve">
+    <value>Name is required</value>
+  </data>
+  <data name="val.name.length" xml:space="preserve">
+    <value>Name must be between 3 and 80 characters</value>
+  </data>
+  <data name="val.phone.required" xml:space="preserve">
+    <value>Mobile number is required</value>
+  </data>
+  <data name="val.phone.invalid" xml:space="preserve">
+    <value>Enter a valid Egyptian mobile number (e.g. 01012345678)</value>
+  </data>
+  <data name="val.email.invalid" xml:space="preserve">
+    <value>Enter a valid email address</value>
+  </data>
+  <data name="val.message.required" xml:space="preserve">
+    <value>Write your message</value>
+  </data>
+  <data name="val.message.length" xml:space="preserve">
+    <value>Your message must be at least 10 characters</value>
+  </data>
+  <data name="val.address.long" xml:space="preserve">
+    <value>The address is too long</value>
+  </data>
+  <data name="val.notes.long" xml:space="preserve">
+    <value>The notes are too long</value>
+  </data>
+  <data name="val.product.name" xml:space="preserve">
+    <value>Product name is required</value>
+  </data>
+  <data name="val.product.short" xml:space="preserve">
+    <value>Short description is required</value>
+  </data>
+  <data name="val.product.category" xml:space="preserve">
+    <value>Choose a collection</value>
+  </data>
+  <data name="val.price.range" xml:space="preserve">
+    <value>Invalid price</value>
+  </data>
+  <data name="order.status.pending" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="order.status.confirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="order.status.inProduction" xml:space="preserve">
+    <value>In production</value>
+  </data>
+  <data name="order.status.ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="order.status.shipped" xml:space="preserve">
+    <value>Shipped</value>
+  </data>
+  <data name="order.status.delivered" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="order.status.cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="admin.title" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="admin.nav.dashboard" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="admin.nav.products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="admin.nav.categories" xml:space="preserve">
+    <value>Collections</value>
+  </data>
+  <data name="admin.nav.orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="admin.nav.customers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="admin.nav.messages" xml:space="preserve">
+    <value>Messages</value>
+  </data>
+  <data name="admin.nav.content" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="admin.nav.settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="admin.nav.site" xml:space="preserve">
+    <value>View site</value>
+  </data>
+  <data name="admin.nav.logout" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="admin.kpi.orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="admin.kpi.pending" xml:space="preserve">
+    <value>New orders</value>
+  </data>
+  <data name="admin.kpi.revenue" xml:space="preserve">
+    <value>Order value</value>
+  </data>
+  <data name="admin.kpi.products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="admin.kpi.customers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="admin.kpi.messages" xml:space="preserve">
+    <value>New messages</value>
+  </data>
+  <data name="admin.kpi.deposits" xml:space="preserve">
+    <value>Expected deposits</value>
+  </data>
+  <data name="admin.recent" xml:space="preserve">
+    <value>Recent orders</value>
+  </data>
+  <data name="admin.top" xml:space="preserve">
+    <value>Best sellers</value>
+  </data>
+  <data name="admin.chart" xml:space="preserve">
+    <value>Last 7 days</value>
+  </data>
+  <data name="admin.status" xml:space="preserve">
+    <value>Orders by status</value>
+  </data>
+  <data name="admin.welcome" xml:space="preserve">
+    <value>Welcome {0}</value>
+  </data>
+  <data name="admin.quick" xml:space="preserve">
+    <value>Quick actions</value>
+  </data>
+  <data name="admin.quick.newProduct" xml:space="preserve">
+    <value>New product</value>
+  </data>
+  <data name="admin.quick.orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="admin.quick.settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="admin.table.name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="admin.table.price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="admin.table.category" xml:space="preserve">
+    <value>Collection</value>
+  </data>
+  <data name="admin.table.status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="admin.table.date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="admin.table.total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="admin.table.customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="admin.table.actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="admin.table.image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="admin.table.count" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="admin.table.published" xml:space="preserve">
+    <value>Published</value>
+  </data>
+  <data name="admin.table.featured" xml:space="preserve">
+    <value>Featured</value>
+  </data>
+  <data name="admin.empty" xml:space="preserve">
+    <value>Nothing here yet.</value>
+  </data>
+  <data name="admin.saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="admin.deleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="admin.confirmDelete" xml:space="preserve">
+    <value>Are you sure you want to delete?</value>
+  </data>
+  <data name="admin.search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="admin.filter.all" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="admin.pagination.hint" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="admin.product.new" xml:space="preserve">
+    <value>New product</value>
+  </data>
+  <data name="admin.product.edit" xml:space="preserve">
+    <value>Edit product</value>
+  </data>
+  <data name="admin.product.name.ar" xml:space="preserve">
+    <value>Name (Arabic)</value>
+  </data>
+  <data name="admin.product.name.en" xml:space="preserve">
+    <value>Name (English)</value>
+  </data>
+  <data name="admin.product.slug" xml:space="preserve">
+    <value>Slug</value>
+  </data>
+  <data name="admin.product.short.ar" xml:space="preserve">
+    <value>Short description (Arabic)</value>
+  </data>
+  <data name="admin.product.short.en" xml:space="preserve">
+    <value>Short description (English)</value>
+  </data>
+  <data name="admin.product.desc.ar" xml:space="preserve">
+    <value>Description (Arabic)</value>
+  </data>
+  <data name="admin.product.desc.en" xml:space="preserve">
+    <value>Description (English)</value>
+  </data>
+  <data name="admin.product.materials.ar" xml:space="preserve">
+    <value>Materials (Arabic)</value>
+  </data>
+  <data name="admin.product.materials.en" xml:space="preserve">
+    <value>Materials (English)</value>
+  </data>
+  <data name="admin.product.care.ar" xml:space="preserve">
+    <value>Care (Arabic)</value>
+  </data>
+  <data name="admin.product.care.en" xml:space="preserve">
+    <value>Care (English)</value>
+  </data>
+  <data name="admin.product.category" xml:space="preserve">
+    <value>Collection</value>
+  </data>
+  <data name="admin.product.basePrice" xml:space="preserve">
+    <value>Base price</value>
+  </data>
+  <data name="admin.product.featured" xml:space="preserve">
+    <value>Featured on the home page</value>
+  </data>
+  <data name="admin.product.published" xml:space="preserve">
+    <value>Published in the shop</value>
+  </data>
+  <data name="admin.product.colorChoice" xml:space="preserve">
+    <value>Allow colour choice</value>
+  </data>
+  <data name="admin.product.engraving" xml:space="preserve">
+    <value>Allow engraving</value>
+  </data>
+  <data name="admin.product.photoAddOn" xml:space="preserve">
+    <value>Photo add-on</value>
+  </data>
+  <data name="admin.product.photoPrice" xml:space="preserve">
+    <value>Photo add-on price</value>
+  </data>
+  <data name="admin.product.sort" xml:space="preserve">
+    <value>Sort order</value>
+  </data>
+  <data name="admin.product.sizes" xml:space="preserve">
+    <value>Sizes</value>
+  </data>
+  <data name="admin.product.size.ar" xml:space="preserve">
+    <value>Size (Arabic)</value>
+  </data>
+  <data name="admin.product.size.en" xml:space="preserve">
+    <value>Size (English)</value>
+  </data>
+  <data name="admin.product.size.price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="admin.product.colors" xml:space="preserve">
+    <value>Colours</value>
+  </data>
+  <data name="admin.product.color.ar" xml:space="preserve">
+    <value>Colour (Arabic)</value>
+  </data>
+  <data name="admin.product.color.en" xml:space="preserve">
+    <value>Colour (English)</value>
+  </data>
+  <data name="admin.product.color.hex" xml:space="preserve">
+    <value>Hex code</value>
+  </data>
+  <data name="admin.product.images" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="admin.product.images.hint" xml:space="preserve">
+    <value>Pick one or more images; the preview appears before you save.</value>
+  </data>
+  <data name="admin.product.images.current" xml:space="preserve">
+    <value>Current images</value>
+  </data>
+  <data name="admin.product.images.delete" xml:space="preserve">
+    <value>Delete image</value>
+  </data>
+  <data name="admin.product.save" xml:space="preserve">
+    <value>Save product</value>
+  </data>
+  <data name="admin.product.upload.preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="admin.product.upload.notImage" xml:space="preserve">
+    <value>That file is not an image. Choose jpg, png or webp.</value>
+  </data>
+  <data name="admin.product.upload.tooBig" xml:space="preserve">
+    <value>That image is larger than 8 MB.</value>
+  </data>
+  <data name="admin.product.addSize" xml:space="preserve">
+    <value>Add size</value>
+  </data>
+  <data name="admin.product.addColor" xml:space="preserve">
+    <value>Add colour</value>
+  </data>
+  <data name="admin.product.engravingHint" xml:space="preserve">
+    <value>Engraving hint</value>
+  </data>
+  <data name="admin.product.notfound" xml:space="preserve">
+    <value>Product not found</value>
+  </data>
+  <data name="admin.product.deleteInUse" xml:space="preserve">
+    <value>This product is on an existing order, so it cannot be deleted. Use hide instead.</value>
+  </data>
+  <data name="admin.product.hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="admin.product.show" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="admin.product.saved" xml:space="preserve">
+    <value>Product saved</value>
+  </data>
+  <data name="admin.category.new" xml:space="preserve">
+    <value>New collection</value>
+  </data>
+  <data name="admin.category.edit" xml:space="preserve">
+    <value>Edit collection</value>
+  </data>
+  <data name="admin.category.name.ar" xml:space="preserve">
+    <value>Name (Arabic)</value>
+  </data>
+  <data name="admin.category.name.en" xml:space="preserve">
+    <value>Name (English)</value>
+  </data>
+  <data name="admin.category.short.ar" xml:space="preserve">
+    <value>Short description (Arabic)</value>
+  </data>
+  <data name="admin.category.short.en" xml:space="preserve">
+    <value>Short description (English)</value>
+  </data>
+  <data name="admin.category.desc.ar" xml:space="preserve">
+    <value>Description (Arabic)</value>
+  </data>
+  <data name="admin.category.desc.en" xml:space="preserve">
+    <value>Description (English)</value>
+  </data>
+  <data name="admin.category.image" xml:space="preserve">
+    <value>Collection image</value>
+  </data>
+  <data name="admin.category.sort" xml:space="preserve">
+    <value>Sort order</value>
+  </data>
+  <data name="admin.category.active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="admin.category.products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="admin.category.hasProducts" xml:space="preserve">
+    <value>This collection still has products. Move or delete them first.</value>
+  </data>
+  <data name="admin.category.saved" xml:space="preserve">
+    <value>Collection saved</value>
+  </data>
+  <data name="admin.order.number" xml:space="preserve">
+    <value>Order</value>
+  </data>
+  <data name="admin.order.customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="admin.order.phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="admin.order.status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="admin.order.total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="admin.order.deposit" xml:space="preserve">
+    <value>Deposit</value>
+  </data>
+  <data name="admin.order.items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="admin.order.notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="admin.order.updateStatus" xml:space="preserve">
+    <value>Update status</value>
+  </data>
+  <data name="admin.order.whatsapp" xml:space="preserve">
+    <value>WhatsApp</value>
+  </data>
+  <data name="admin.order.details" xml:space="preserve">
+    <value>Order details</value>
+  </data>
+  <data name="admin.order.address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="admin.order.date" xml:space="preserve">
+    <value>Placed</value>
+  </data>
+  <data name="admin.order.adminNote" xml:space="preserve">
+    <value>Internal note</value>
+  </data>
+  <data name="admin.order.notfound" xml:space="preserve">
+    <value>Order not found</value>
+  </data>
+  <data name="admin.order.updated" xml:space="preserve">
+    <value>Order updated</value>
+  </data>
+  <data name="admin.customer.orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="admin.customer.spent" xml:space="preserve">
+    <value>Spent</value>
+  </data>
+  <data name="admin.customer.since" xml:space="preserve">
+    <value>Customer since</value>
+  </data>
+  <data name="admin.message.from" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="admin.message.read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="admin.message.unread" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="admin.message.markRead" xml:space="preserve">
+    <value>Mark as read</value>
+  </data>
+  <data name="admin.message.reply" xml:space="preserve">
+    <value>Reply on WhatsApp</value>
+  </data>
+  <data name="admin.content.title" xml:space="preserve">
+    <value>Content</value>
+  </data>
+  <data name="admin.content.slides" xml:space="preserve">
+    <value>Hero slides</value>
+  </data>
+  <data name="admin.content.process" xml:space="preserve">
+    <value>Process steps</value>
+  </data>
+  <data name="admin.content.faqs" xml:space="preserve">
+    <value>FAQ</value>
+  </data>
+  <data name="admin.content.testimonials" xml:space="preserve">
+    <value>Testimonials</value>
+  </data>
+  <data name="admin.content.add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="admin.content.active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="admin.content.saved" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="admin.settings.title" xml:space="preserve">
+    <value>Site settings</value>
+  </data>
+  <data name="admin.settings.brand" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="admin.settings.contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="admin.settings.social" xml:space="preserve">
+    <value>Social</value>
+  </data>
+  <data name="admin.settings.order" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="admin.settings.design" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="admin.settings.save" xml:space="preserve">
+    <value>Save settings</value>
+  </data>
+  <data name="admin.settings.saved" xml:space="preserve">
+    <value>Settings saved</value>
+  </data>
+  <data name="admin.settings.hint" xml:space="preserve">
+    <value>The brand name is set here once and appears on every page.</value>
+  </data>
+</root>

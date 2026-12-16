@@ -1,0 +1,53 @@
+@model List<Order>
+@{
+    ViewData["Title"] = L["admin.nav.orders"].Value;
+    var status = ViewData["Status"] as OrderStatus?;
+    var search = ViewData["Search"] as string;
+}
+
+<div class="toolbar">
+    <form method="get" class="toolbar__search">
+        <input type="search" name="search" value="@search" placeholder="@L["admin.search"]" />
+        <select name="status">
+            <option value="">@L["admin.filter.all"]</option>
+            @foreach (OrderStatus value in Enum.GetValues(typeof(OrderStatus)))
+            {
+                <option value="@value" selected="@(status == value)">@L[StatusText.Key(value)]</option>
+            }
+        </select>
+        <button class="btn btn--tiny" type="submit">@L["admin.search"]</button>
+    </form>
+    <p class="muted">@Model.Count</p>
+</div>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@L["admin.order.number"]</th>
+                <th>@L["admin.order.customer"]</th>
+                <th>@L["admin.order.phone"]</th>
+                <th>@L["admin.order.total"]</th>
+                <th>@L["admin.order.deposit"]</th>
+                <th>@L["admin.order.status"]</th>
+                <th>@L["admin.order.date"]</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td class="mono">@order.OrderNumber</td>
+                    <td>@order.CustomerName</td>
+                    <td class="mono">@order.Phone</td>
+                    <td>@order.Total.ToString("N0") @L["common.currency"]</td>
+                    <td>@order.DepositAmount.ToString("N0") @L["common.currency"]</td>
+                    <td><span class="pill pill--@order.Status.ToString().ToLowerInvariant()">@L[StatusText.Key(order.Status)]</span></td>
+                    <td class="mono">@order.CreatedAt.ToLocalTime().ToString("dd/MM/yy")</td>
+                    <td><a class="btn btn--tiny" asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">@L["common.details"]</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

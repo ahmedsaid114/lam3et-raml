@@ -1,0 +1,79 @@
+@model ShopViewModel
+@{
+    ViewData["Title"] = Model.CurrentCategory?.LocalizedName() ?? L["shop.title"].Value;
+}
+
+<section class="page-head">
+    <div class="shell">
+        <nav class="crumbs" aria-label="breadcrumb">
+            <a asp-controller="Home" asp-action="Index">@L["nav.home"]</a>
+            <span aria-hidden="true">/</span>
+            <a asp-controller="Shop" asp-action="Index">@L["nav.shop"]</a>
+            @if (Model.CurrentCategory != null)
+            {
+                <span aria-hidden="true">/</span>
+                <span>@Model.CurrentCategory.LocalizedName()</span>
+            }
+        </nav>
+        <h1>@(Model.CurrentCategory?.LocalizedName() ?? L["shop.title"].Value)</h1>
+        @if (Model.CurrentCategory != null && !string.IsNullOrWhiteSpace(Model.CurrentCategory.LocalizedDescription()))
+        {
+            <p class="page-head__lead">@Model.CurrentCategory.LocalizedDescription()</p>
+        }
+        else
+        {
+            <p class="page-head__lead">@L["home.featured.sub"]</p>
+        }
+    </div>
+</section>
+
+<section class="section section--flush">
+    <div class="shell">
+        <div class="shop-bar">
+            <div class="chips" role="tablist">
+                <a class="chip @(Model.CurrentCategory == null ? "is-on" : "")" asp-controller="Shop" asp-action="Index" asp-route-sort="@Model.Sort">@L["shop.filter.all"]</a>
+                @foreach (var category in Model.Categories)
+                {
+                    <a class="chip @(Model.CurrentCategory?.Id == category.Id ? "is-on" : "")"
+                       asp-controller="Shop" asp-action="Index" asp-route-category="@category.Slug" asp-route-sort="@Model.Sort">@category.LocalizedName()</a>
+                }
+            </div>
+            <form class="shop-tools" method="get" asp-controller="Shop" asp-action="Index">
+                @if (Model.CurrentCategory != null)
+                {
+                    <input type="hidden" name="category" value="@Model.CurrentCategory.Slug" />
+                }
+                <label class="sr-only" for="q">@L["shop.searchLabel"]</label>
+                <input id="q" type="search" name="search" value="@Model.Search" placeholder="@L["common.searchPlaceholder"]" />
+                <label class="sr-only" for="sort">@L["common.sort"]</label>
+                <select id="sort" name="sort" onchange="this.form.submit()">
+                    <option value="featured" selected="@(Model.Sort == "featured")">@L["common.sort.featured"]</option>
+                    <option value="newest" selected="@(Model.Sort == "newest")">@L["common.sort.newest"]</option>
+                    <option value="price-asc" selected="@(Model.Sort == "price-asc")">@L["common.sort.priceAsc"]</option>
+                    <option value="price-desc" selected="@(Model.Sort == "price-desc")">@L["common.sort.priceDesc"]</option>
+                </select>
+                <button class="btn btn--tiny" type="submit">@L["common.search"]</button>
+            </form>
+        </div>
+
+        <p class="results-count">@string.Format(L["shop.results"].Value, Model.Total)</p>
+
+        @if (Model.Products.Count == 0)
+        {
+            <div class="empty-state">
+                <h2>@L["shop.empty.title"]</h2>
+                <p>@L["shop.empty.body"]</p>
+                <a class="btn btn--solid" asp-controller="Shop" asp-action="Index">@L["shop.filter.all"]</a>
+            </div>
+        }
+        else
+        {
+            <div class="grid grid--shop">
+                @foreach (var product in Model.Products)
+                {
+                    <partial name="_ProductCard" model="product" />
+                }
+            </div>
+        }
+    </div>
+</section>

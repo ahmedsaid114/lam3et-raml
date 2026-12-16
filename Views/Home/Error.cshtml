@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = L["error.title"].Value;
+}
+
+<section class="section">
+    <div class="shell shell--narrow empty-state">
+        <h1>@L["error.title"]</h1>
+        <p>@L["error.body"]</p>
+        <a class="btn btn--solid" asp-controller="Home" asp-action="Index">@L["error.home"]</a>
+    </div>
+</section>

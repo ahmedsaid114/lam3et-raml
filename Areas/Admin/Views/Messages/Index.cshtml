@@ -1,0 +1,40 @@
+@model List<ContactMessage>
+@{
+    ViewData["Title"] = L["admin.nav.messages"].Value;
+}
+
+<div class="toolbar">
+    <p class="muted">@Model.Count</p>
+</div>
+
+<div class="messages">
+    @foreach (var message in Model)
+    {
+        <article class="message @(message.IsRead ? "" : "is-new")">
+            <header>
+                <strong>@message.Name</strong>
+                <span class="mono">@message.Phone</span>
+                @if (!string.IsNullOrWhiteSpace(message.Email)) { <span class="muted">@message.Email</span> }
+                <span class="pill">@(message.IsRead ? L["admin.message.read"].Value : L["admin.message.unread"].Value)</span>
+                <span class="muted mono">@message.CreatedAt.ToLocalTime().ToString("dd/MM/yy HH:mm")</span>
+            </header>
+            @if (!string.IsNullOrWhiteSpace(message.Subject)) { <h3>@message.Subject</h3> }
+            <p>@message.Body</p>
+            <div class="actions">
+                <form method="post" asp-area="Admin" asp-controller="Messages" asp-action="ToggleRead" asp-route-id="@message.Id">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn--tiny" type="submit">@L["admin.message.markRead"]</button>
+                </form>
+                <a class="btn btn--tiny" href="https://wa.me/2@(message.Phone.TrimStart('0'))" target="_blank" rel="noopener">@L["admin.message.reply"]</a>
+                <form method="post" asp-area="Admin" asp-controller="Messages" asp-action="Delete" asp-route-id="@message.Id" data-confirm="@L["admin.confirmDelete"]">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn--tiny btn--danger" type="submit">@L["common.delete"]</button>
+                </form>
+            </div>
+        </article>
+    }
+</div>
+@if (Model.Count == 0)
+{
+    <p class="muted">@L["admin.empty"]</p>
+}

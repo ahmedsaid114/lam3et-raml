@@ -1,0 +1,56 @@
+@model List<FaqItem>
+@{
+    ViewData["Title"] = L["admin.content.faqs"].Value;
+}
+
+<nav class="tabs">
+    <a asp-area="Admin" asp-controller="Content" asp-action="Slides">@L["admin.content.slides"]</a>
+    <a asp-area="Admin" asp-controller="Content" asp-action="Process">@L["admin.content.process"]</a>
+    <a class="is-on" asp-area="Admin" asp-controller="Content" asp-action="Faqs">@L["admin.content.faqs"]</a>
+    <a asp-area="Admin" asp-controller="Content" asp-action="Testimonials">@L["admin.content.testimonials"]</a>
+</nav>
+
+<div class="content-grid">
+    <div class="table-wrap">
+        <table class="table">
+            <thead><tr><th>#</th><th>@L["admin.content.faqs"]</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var faq in Model)
+                {
+                    <tr>
+                        <td>@faq.SortOrder</td>
+                        <td><strong>@faq.Question</strong><div class="muted">@faq.QuestionEn</div></td>
+                        <td class="actions">
+                            <a class="btn btn--tiny" asp-area="Admin" asp-controller="Content" asp-action="Faqs" asp-route-edit="@faq.Id">@L["common.edit"]</a>
+                            <form method="post" asp-area="Admin" asp-controller="Content" asp-action="DeleteFaq" asp-route-id="@faq.Id" data-confirm="@L["admin.confirmDelete"]">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn--tiny btn--danger" type="submit">@L["common.delete"]</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @{
+        var editId = (int?)ViewData["EditId"] ?? 0;
+        var current = Model.FirstOrDefault(f => f.Id == editId) ?? new FaqItem { IsPublished = true, SortOrder = Model.Count + 1 };
+    }
+    <form class="panel" method="post" asp-area="Admin" asp-controller="Content" asp-action="SaveFaq">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@current.Id" />
+        <header class="panel__head"><h2>@(current.Id > 0 ? L["common.edit"].Value : L["admin.content.add"].Value)</h2></header>
+        <div class="form-row">
+            <div class="field"><label>@L["admin.content.faqs"] (AR)</label><input name="Question" value="@current.Question" dir="rtl" required /></div>
+            <div class="field"><label>@L["admin.content.faqs"] (EN)</label><input name="QuestionEn" value="@current.QuestionEn" dir="ltr" /></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label>Answer (AR)</label><textarea name="Answer" rows="4" dir="rtl">@current.Answer</textarea></div>
+            <div class="field"><label>Answer (EN)</label><textarea name="AnswerEn" rows="4" dir="ltr">@current.AnswerEn</textarea></div>
+        </div>
+        <div class="field"><label>@L["admin.category.sort"]</label><input name="SortOrder" type="number" value="@current.SortOrder" /></div>
+        <label class="check"><input type="checkbox" name="IsPublished" value="true" @(current.IsPublished ? "checked" : "") /><span>@L["admin.table.published"]</span></label>
+        <button class="btn btn--solid btn--block" type="submit">@L["common.save"]</button>
+    </form>
+</div>

@@ -1,0 +1,86 @@
+@model CartViewModel
+@{
+    ViewData["Title"] = L["cart.title"].Value;
+}
+
+<section class="page-head page-head--tight">
+    <div class="shell">
+        <h1>@L["cart.title"]</h1>
+    </div>
+</section>
+
+<section class="section section--flush">
+    <div class="shell">
+        @if (TempData["CartMessage"] is string added)
+        {
+            <div class="toast-inline">@L["cart.added"] — <strong>@added</strong></div>
+        }
+
+        @if (Model.Lines.Count == 0)
+        {
+            <div class="empty-state">
+                <h2>@L["cart.empty.title"]</h2>
+                <p>@L["cart.empty.body"]</p>
+                <a class="btn btn--solid" asp-controller="Shop" asp-action="Index">@L["cart.empty.cta"]</a>
+            </div>
+        }
+        else
+        {
+            <div class="cart">
+                <div class="cart__lines">
+                    @foreach (var line in Model.Lines)
+                    {
+                        <article class="cart-line">
+                            <a class="cart-line__media" asp-controller="Product" asp-action="Details" asp-route-slug="@line.Slug">
+                                <img src="@(line.ImageUrl ?? "/images/site/placeholder.svg")" alt="@line.LocalizedName" width="200" height="250" />
+                            </a>
+                            <div class="cart-line__body">
+                                <h3><a asp-controller="Product" asp-action="Details" asp-route-slug="@line.Slug">@line.LocalizedName</a></h3>
+                                <p class="cart-line__meta">
+                                    @if (!string.IsNullOrWhiteSpace(line.LocalizedSize)) { <span>@line.LocalizedSize</span> }
+                                    @if (!string.IsNullOrWhiteSpace(line.ColorName)) { <span>@line.ColorName</span> }
+                                    @if (!string.IsNullOrWhiteSpace(line.EngravingText)) { <span>“@line.EngravingText”</span> }
+                                    @if (line.PhotoAddOn) { <span>@L["product.photoAddOn"]</span> }
+                                </p>
+                                <div class="cart-line__row">
+                                    <form method="post" asp-controller="Cart" asp-action="Update" class="qty">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="key" value="@line.Key" />
+                                        <button type="submit" name="quantity" value="@(line.Quantity - 1)" aria-label="-">−</button>
+                                        <span>@line.Quantity</span>
+                                        <button type="submit" name="quantity" value="@(line.Quantity + 1)" aria-label="+">+</button>
+                                    </form>
+                                    <span class="cart-line__price">@line.LineTotal.ToString("N0") @L["common.currency"]</span>
+                                </div>
+                            </div>
+                            <form method="post" asp-controller="Cart" asp-action="Remove" class="cart-line__remove">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="key" value="@line.Key" />
+                                <button type="submit" aria-label="@L["common.remove"]">×</button>
+                            </form>
+                        </article>
+                    }
+                </div>
+
+                <aside class="cart__summary">
+                    <h2>@L["checkout.summary"]</h2>
+                    <dl class="totals">
+                        <div><dt>@L["common.subtotal"]</dt><dd>@Model.Subtotal.ToString("N0") @L["common.currency"]</dd></div>
+                        <div>
+                            <dt>@L["common.shipping"]</dt>
+                            <dd>@(Model.ShippingFee == 0 ? L["common.free"].Value : Model.ShippingFee.ToString("N0") + " " + L["common.currency"].Value)</dd>
+                        </div>
+                        <div class="totals__grand"><dt>@L["common.total"]</dt><dd>@Model.Total.ToString("N0") @L["common.currency"]</dd></div>
+                        <div class="totals__deposit">
+                            <dt>@L["common.deposit"] @Model.DepositPercent%</dt>
+                            <dd>@Model.Deposit.ToString("N0") @L["common.currency"]</dd>
+                        </div>
+                    </dl>
+                    <p class="cart__note">@string.Format(L["cart.deposit.note"].Value, Model.DepositPercent, Model.Deposit.ToString("N0") + " " + L["common.currency"].Value)</p>
+                    <a class="btn btn--solid btn--lg btn--block" asp-controller="Checkout" asp-action="Index">@L["cart.checkout"]</a>
+                    <a class="btn btn--ghost btn--block" asp-controller="Shop" asp-action="Index">@L["common.continue"]</a>
+                </aside>
+            </div>
+        }
+    </div>
+</section>

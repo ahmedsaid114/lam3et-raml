@@ -1,0 +1,48 @@
+@model List<Category>
+@{
+    ViewData["Title"] = L["admin.nav.categories"].Value;
+    var counts = ViewData["ProductCounts"] as Dictionary<int, int> ?? new Dictionary<int, int>();
+}
+
+<div class="toolbar">
+    <p class="muted">@Model.Count</p>
+    <a class="btn btn--solid" asp-area="Admin" asp-controller="Categories" asp-action="Create">+ @L["admin.category.new"]</a>
+</div>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@L["admin.table.image"]</th>
+                <th>@L["admin.table.name"]</th>
+                <th>@L["admin.category.products"]</th>
+                <th>@L["admin.category.sort"]</th>
+                <th>@L["admin.category.active"]</th>
+                <th>@L["admin.table.actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td><img class="thumb" src="@category.ImageUrl" alt="" width="56" height="70" /></td>
+                    <td>
+                        <strong>@category.Name</strong>
+                        <div class="muted">@category.NameEn</div>
+                        <div class="muted mono">/@category.Slug</div>
+                    </td>
+                    <td>@(counts.TryGetValue(category.Id, out var n) ? n : 0)</td>
+                    <td>@category.SortOrder</td>
+                    <td><span class="tag @(category.IsActive ? "tag--ok" : "tag--off")">@(category.IsActive ? L["common.yes"].Value : L["common.no"].Value)</span></td>
+                    <td class="actions">
+                        <a class="btn btn--tiny" asp-area="Admin" asp-controller="Categories" asp-action="Edit" asp-route-id="@category.Id">@L["common.edit"]</a>
+                        <form method="post" asp-area="Admin" asp-controller="Categories" asp-action="Delete" asp-route-id="@category.Id" data-confirm="@L["admin.confirmDelete"]">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn--tiny btn--danger" type="submit">@L["common.delete"]</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

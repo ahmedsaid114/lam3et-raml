@@ -1,0 +1,1063 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="nav.home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+  <data name="nav.shop" xml:space="preserve">
+    <value>المتجر</value>
+  </data>
+  <data name="nav.categories" xml:space="preserve">
+    <value>الأقسام</value>
+  </data>
+  <data name="nav.about" xml:space="preserve">
+    <value>عن الاستوديو</value>
+  </data>
+  <data name="nav.process" xml:space="preserve">
+    <value>طريقة التصنيع</value>
+  </data>
+  <data name="nav.faq" xml:space="preserve">
+    <value>أسئلة شائعة</value>
+  </data>
+  <data name="nav.contact" xml:space="preserve">
+    <value>تواصل معنا</value>
+  </data>
+  <data name="nav.track" xml:space="preserve">
+    <value>متابعة الطلب</value>
+  </data>
+  <data name="nav.cart" xml:space="preserve">
+    <value>السلة</value>
+  </data>
+  <data name="nav.login" xml:space="preserve">
+    <value>دخول</value>
+  </data>
+  <data name="nav.menu" xml:space="preserve">
+    <value>القائمة</value>
+  </data>
+  <data name="lang.switch" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="lang.label" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="common.from" xml:space="preserve">
+    <value>يبدأ من</value>
+  </data>
+  <data name="common.currency" xml:space="preserve">
+    <value>ج.م</value>
+  </data>
+  <data name="common.addToCart" xml:space="preserve">
+    <value>أضف للسلة</value>
+  </data>
+  <data name="common.viewAll" xml:space="preserve">
+    <value>شوف الكل</value>
+  </data>
+  <data name="common.details" xml:space="preserve">
+    <value>التفاصيل</value>
+  </data>
+  <data name="common.search" xml:space="preserve">
+    <value>ابحث</value>
+  </data>
+  <data name="common.searchPlaceholder" xml:space="preserve">
+    <value>ابحث عن قطعة…</value>
+  </data>
+  <data name="common.sort" xml:space="preserve">
+    <value>الترتيب</value>
+  </data>
+  <data name="common.sort.featured" xml:space="preserve">
+    <value>المميز أولاً</value>
+  </data>
+  <data name="common.sort.newest" xml:space="preserve">
+    <value>الأحدث</value>
+  </data>
+  <data name="common.sort.priceAsc" xml:space="preserve">
+    <value>الأرخص أولاً</value>
+  </data>
+  <data name="common.sort.priceDesc" xml:space="preserve">
+    <value>الأغلى أولاً</value>
+  </data>
+  <data name="common.all" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="common.empty" xml:space="preserve">
+    <value>مفيش نتائج</value>
+  </data>
+  <data name="common.optional" xml:space="preserve">
+    <value>اختياري</value>
+  </data>
+  <data name="common.total" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="common.subtotal" xml:space="preserve">
+    <value>المجموع</value>
+  </data>
+  <data name="common.shipping" xml:space="preserve">
+    <value>الشحن</value>
+  </data>
+  <data name="common.free" xml:space="preserve">
+    <value>مجاني</value>
+  </data>
+  <data name="common.deposit" xml:space="preserve">
+    <value>العربون</value>
+  </data>
+  <data name="common.quantity" xml:space="preserve">
+    <value>الكمية</value>
+  </data>
+  <data name="common.remove" xml:space="preserve">
+    <value>احذف</value>
+  </data>
+  <data name="common.continue" xml:space="preserve">
+    <value>متابعة</value>
+  </data>
+  <data name="common.back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="common.save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="common.cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="common.delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="common.edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="common.add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="common.close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="common.yes" xml:space="preserve">
+    <value>نعم</value>
+  </data>
+  <data name="common.no" xml:space="preserve">
+    <value>لا</value>
+  </data>
+  <data name="common.piece" xml:space="preserve">
+    <value>قطعة</value>
+  </data>
+  <data name="home.featured.title" xml:space="preserve">
+    <value>قطع مختارة</value>
+  </data>
+  <data name="home.featured.sub" xml:space="preserve">
+    <value>كل قطعة بتتصب لوحدها، فمفيش نسختين زي بعض.</value>
+  </data>
+  <data name="home.categories.title" xml:space="preserve">
+    <value>الأقسام</value>
+  </data>
+  <data name="home.categories.sub" xml:space="preserve">
+    <value>ست مجموعات، كل واحدة بحكايتها.</value>
+  </data>
+  <data name="home.process.title" xml:space="preserve">
+    <value>إزاي بنصنع القطعة</value>
+  </data>
+  <data name="home.process.sub" xml:space="preserve">
+    <value>من أول صبّة لحد آخر تلميع، كل خطوة باليد.</value>
+  </data>
+  <data name="home.testimonials.title" xml:space="preserve">
+    <value>كلام العملاء</value>
+  </data>
+  <data name="home.testimonials.sub" xml:space="preserve">
+    <value>ناس استلموا قطعهم وعايشين معاها.</value>
+  </data>
+  <data name="home.faq.title" xml:space="preserve">
+    <value>أسئلة بتتكرر</value>
+  </data>
+  <data name="home.cta.title" xml:space="preserve">
+    <value>عايز قطعة على مقاسك؟</value>
+  </data>
+  <data name="home.cta.body" xml:space="preserve">
+    <value>ابعتلنا الفكرة والمقاس واللون، وهنرد عليك بتصميم وعرض سعر.</value>
+  </data>
+  <data name="home.cta.button" xml:space="preserve">
+    <value>كلمنا على واتساب</value>
+  </data>
+  <data name="home.stats.products" xml:space="preserve">
+    <value>قطعة في المتجر</value>
+  </data>
+  <data name="home.stats.categories" xml:space="preserve">
+    <value>قسم</value>
+  </data>
+  <data name="home.stats.handmade" xml:space="preserve">
+    <value>صناعة يدوية بالكامل</value>
+  </data>
+  <data name="home.about.link" xml:space="preserve">
+    <value>اعرف أكتر عن الورشة</value>
+  </data>
+  <data name="home.scroll" xml:space="preserve">
+    <value>انزل</value>
+  </data>
+  <data name="home.latest.title" xml:space="preserve">
+    <value>وصل حديثًا</value>
+  </data>
+  <data name="shop.title" xml:space="preserve">
+    <value>المتجر</value>
+  </data>
+  <data name="shop.results" xml:space="preserve">
+    <value>{0} قطعة</value>
+  </data>
+  <data name="shop.filter.all" xml:space="preserve">
+    <value>كل الأقسام</value>
+  </data>
+  <data name="shop.empty.title" xml:space="preserve">
+    <value>مفيش قطع في القسم ده</value>
+  </data>
+  <data name="shop.empty.body" xml:space="preserve">
+    <value>جرّب قسم تاني أو شوف كل المجموعة.</value>
+  </data>
+  <data name="shop.searchLabel" xml:space="preserve">
+    <value>ابحث في المتجر</value>
+  </data>
+  <data name="product.size" xml:space="preserve">
+    <value>المقاس</value>
+  </data>
+  <data name="product.color" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="product.engraving" xml:space="preserve">
+    <value>النقش / الكتابة</value>
+  </data>
+  <data name="product.engraving.placeholder" xml:space="preserve">
+    <value>اكتب الاسم أو التاريخ…</value>
+  </data>
+  <data name="product.photoAddOn" xml:space="preserve">
+    <value>إضافة صورة على القطعة</value>
+  </data>
+  <data name="product.photoAddOn.price" xml:space="preserve">
+    <value>+ {0} ج.م</value>
+  </data>
+  <data name="product.deposit.note" xml:space="preserve">
+    <value>العربون {0}% = {1} عند تأكيد الطلب</value>
+  </data>
+  <data name="product.total.estimated" xml:space="preserve">
+    <value>الإجمالي التقديري</value>
+  </data>
+  <data name="product.materials" xml:space="preserve">
+    <value>الخامات</value>
+  </data>
+  <data name="product.care" xml:space="preserve">
+    <value>العناية</value>
+  </data>
+  <data name="product.description" xml:space="preserve">
+    <value>الوصف</value>
+  </data>
+  <data name="product.related" xml:space="preserve">
+    <value>ممكن يعجبك كمان</value>
+  </data>
+  <data name="product.added" xml:space="preserve">
+    <value>تمت الإضافة</value>
+  </data>
+  <data name="product.customize.title" xml:space="preserve">
+    <value>صمّم قطعتك</value>
+  </data>
+  <data name="product.customize.sub" xml:space="preserve">
+    <value>اختار التفاصيل وشوف السعر والعربون على طول.</value>
+  </data>
+  <data name="product.delivery" xml:space="preserve">
+    <value>القطعة بتتصب بعد تأكيد الطلب، والتسليم من 7 لـ 14 يوم.</value>
+  </data>
+  <data name="product.notfound" xml:space="preserve">
+    <value>القطعة مش موجودة</value>
+  </data>
+  <data name="product.gallery" xml:space="preserve">
+    <value>صور القطعة</value>
+  </data>
+  <data name="product.deposit.label" xml:space="preserve">
+    <value>عربون</value>
+  </data>
+  <data name="cart.title" xml:space="preserve">
+    <value>السلة</value>
+  </data>
+  <data name="cart.empty.title" xml:space="preserve">
+    <value>السلة فاضية</value>
+  </data>
+  <data name="cart.empty.body" xml:space="preserve">
+    <value>ابدأ من المتجر واختار قطعة تعجبك.</value>
+  </data>
+  <data name="cart.empty.cta" xml:space="preserve">
+    <value>اتفرج على المتجر</value>
+  </data>
+  <data name="cart.checkout" xml:space="preserve">
+    <value>إتمام الطلب</value>
+  </data>
+  <data name="cart.deposit.note" xml:space="preserve">
+    <value>هتدفع عربون {0}% ({1}) عند التأكيد، والباقي عند التسليم.</value>
+  </data>
+  <data name="cart.clear" xml:space="preserve">
+    <value>تفريغ السلة</value>
+  </data>
+  <data name="cart.added" xml:space="preserve">
+    <value>تمت الإضافة للسلة</value>
+  </data>
+  <data name="checkout.title" xml:space="preserve">
+    <value>إتمام الطلب</value>
+  </data>
+  <data name="checkout.form.title" xml:space="preserve">
+    <value>بياناتك</value>
+  </data>
+  <data name="checkout.name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="checkout.phone" xml:space="preserve">
+    <value>رقم الموبايل</value>
+  </data>
+  <data name="checkout.email" xml:space="preserve">
+    <value>الإيميل</value>
+  </data>
+  <data name="checkout.city" xml:space="preserve">
+    <value>المحافظة / المدينة</value>
+  </data>
+  <data name="checkout.address" xml:space="preserve">
+    <value>العنوان بالتفصيل</value>
+  </data>
+  <data name="checkout.notes" xml:space="preserve">
+    <value>ملاحظات على الطلب</value>
+  </data>
+  <data name="checkout.submit" xml:space="preserve">
+    <value>تأكيد الطلب</value>
+  </data>
+  <data name="checkout.summary" xml:space="preserve">
+    <value>ملخص الطلب</value>
+  </data>
+  <data name="checkout.note" xml:space="preserve">
+    <value>الطلب بيتسجل عندنا، وبعدها بتفتح واتساب برسالة فيها التفاصيل عشان تدفع العربون وتأكد.</value>
+  </data>
+  <data name="checkout.agree" xml:space="preserve">
+    <value>بالضغط على تأكيد الطلب انت موافق على العربون ومواعيد التسليم.</value>
+  </data>
+  <data name="success.title" xml:space="preserve">
+    <value>تم استلام طلبك</value>
+  </data>
+  <data name="success.thanks" xml:space="preserve">
+    <value>شكرًا يا {0}، طلبك اتسجل عندنا.</value>
+  </data>
+  <data name="success.number" xml:space="preserve">
+    <value>رقم الطلب</value>
+  </data>
+  <data name="success.whatsapp" xml:space="preserve">
+    <value>افتح واتساب وأكد الطلب</value>
+  </data>
+  <data name="success.whatsapp.note" xml:space="preserve">
+    <value>لو واتساب مفتحش لوحده، اضغط الزرار اللي تحت.</value>
+  </data>
+  <data name="success.track" xml:space="preserve">
+    <value>تقدر تتابع الطلب في أي وقت برقمه ورقم موبايلك.</value>
+  </data>
+  <data name="contact.title" xml:space="preserve">
+    <value>تواصل معنا</value>
+  </data>
+  <data name="contact.intro" xml:space="preserve">
+    <value>عندك سؤال عن قطعة أو فكرة تصميم؟ اكتبلنا وهنرد عليك.</value>
+  </data>
+  <data name="contact.form.title" xml:space="preserve">
+    <value>ابعت رسالة</value>
+  </data>
+  <data name="contact.success" xml:space="preserve">
+    <value>وصلتنا رسالتك، وهنرد عليك في أقرب وقت.</value>
+  </data>
+  <data name="contact.phone" xml:space="preserve">
+    <value>التليفون</value>
+  </data>
+  <data name="contact.email" xml:space="preserve">
+    <value>الإيميل</value>
+  </data>
+  <data name="contact.address" xml:space="preserve">
+    <value>الورشة</value>
+  </data>
+  <data name="contact.hours" xml:space="preserve">
+    <value>المواعيد</value>
+  </data>
+  <data name="contact.whatsapp" xml:space="preserve">
+    <value>واتساب</value>
+  </data>
+  <data name="track.title" xml:space="preserve">
+    <value>متابعة الطلب</value>
+  </data>
+  <data name="track.number" xml:space="preserve">
+    <value>رقم الطلب</value>
+  </data>
+  <data name="track.phone" xml:space="preserve">
+    <value>رقم الموبايل</value>
+  </data>
+  <data name="track.submit" xml:space="preserve">
+    <value>اعرض الطلب</value>
+  </data>
+  <data name="track.status" xml:space="preserve">
+    <value>حالة الطلب</value>
+  </data>
+  <data name="track.items" xml:space="preserve">
+    <value>القطع</value>
+  </data>
+  <data name="track.date" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+  <data name="track.notfound" xml:space="preserve">
+    <value>مفيش طلب بالبيانات دي.</value>
+  </data>
+  <data name="faq.title" xml:space="preserve">
+    <value>أسئلة شائعة</value>
+  </data>
+  <data name="faq.intro" xml:space="preserve">
+    <value>كل اللي بيتسأل قبل الطلب.</value>
+  </data>
+  <data name="about.title" xml:space="preserve">
+    <value>عن الاستوديو</value>
+  </data>
+  <data name="about.process" xml:space="preserve">
+    <value>طريقة الشغل</value>
+  </data>
+  <data name="care.title" xml:space="preserve">
+    <value>العناية بالريزن</value>
+  </data>
+  <data name="care.intro" xml:space="preserve">
+    <value>الريزن مادة قوية، بس محتاجة معاملة بسيطة عشان تفضل لامعة.</value>
+  </data>
+  <data name="care.1" xml:space="preserve">
+    <value>امسح القطعة بقطعة قماش ناعمة مبلولة، من غير منظفات كاشطة.</value>
+  </data>
+  <data name="care.2" xml:space="preserve">
+    <value>ممنوع الميكروويف وغسالة الأطباق، وممنوع تحط عليها حاجة سخنة جدًا مباشرة.</value>
+  </data>
+  <data name="care.3" xml:space="preserve">
+    <value>بلاش شمس مباشرة لساعات طويلة، عشان اللمعة تفضل زي ما هي.</value>
+  </data>
+  <data name="care.4" xml:space="preserve">
+    <value>لو القطعة اتخدشت، كلمنا ونقدر نعيد تلميعها.</value>
+  </data>
+  <data name="footer.about" xml:space="preserve">
+    <value>عننا</value>
+  </data>
+  <data name="footer.links" xml:space="preserve">
+    <value>روابط</value>
+  </data>
+  <data name="footer.contact" xml:space="preserve">
+    <value>تواصل</value>
+  </data>
+  <data name="footer.rights" xml:space="preserve">
+    <value>كل الحقوق محفوظة</value>
+  </data>
+  <data name="footer.made" xml:space="preserve">
+    <value>صناعة يدوية في مصر</value>
+  </data>
+  <data name="footer.credits" xml:space="preserve">
+    <value>صور من Pexels برخصة مجانية</value>
+  </data>
+  <data name="auth.login.title" xml:space="preserve">
+    <value>دخول لوحة التحكم</value>
+  </data>
+  <data name="auth.email" xml:space="preserve">
+    <value>الإيميل</value>
+  </data>
+  <data name="auth.password" xml:space="preserve">
+    <value>الباسورد</value>
+  </data>
+  <data name="auth.remember" xml:space="preserve">
+    <value>افتكرني</value>
+  </data>
+  <data name="auth.login" xml:space="preserve">
+    <value>دخول</value>
+  </data>
+  <data name="auth.logout" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="auth.invalid" xml:space="preserve">
+    <value>الإيميل أو الباسورد غلط.</value>
+  </data>
+  <data name="auth.denied" xml:space="preserve">
+    <value>مش عندك صلاحية للصفحة دي.</value>
+  </data>
+  <data name="auth.back" xml:space="preserve">
+    <value>رجوع للموقع</value>
+  </data>
+  <data name="auth.change.title" xml:space="preserve">
+    <value>تغيير الباسورد</value>
+  </data>
+  <data name="auth.change.current" xml:space="preserve">
+    <value>الباسورد الحالي</value>
+  </data>
+  <data name="auth.change.new" xml:space="preserve">
+    <value>الباسورد الجديد</value>
+  </data>
+  <data name="auth.change.confirm" xml:space="preserve">
+    <value>تأكيد الباسورد الجديد</value>
+  </data>
+  <data name="auth.change.submit" xml:space="preserve">
+    <value>تغيير الباسورد</value>
+  </data>
+  <data name="auth.change.success" xml:space="preserve">
+    <value>تم تغيير الباسورد.</value>
+  </data>
+  <data name="auth.change.hint" xml:space="preserve">
+    <value>الباسورد لازم 8 حروف على الأقل وفيه رقم وحرف صغير.</value>
+  </data>
+  <data name="error.title" xml:space="preserve">
+    <value>حصل خطأ</value>
+  </data>
+  <data name="error.body" xml:space="preserve">
+    <value>جرّب تحدّث الصفحة، ولو المشكلة فضلت كلمنا.</value>
+  </data>
+  <data name="error.home" xml:space="preserve">
+    <value>رجوع للرئيسية</value>
+  </data>
+  <data name="val.name.required" xml:space="preserve">
+    <value>الاسم مطلوب</value>
+  </data>
+  <data name="val.name.length" xml:space="preserve">
+    <value>الاسم لازم يكون بين 3 و80 حرف</value>
+  </data>
+  <data name="val.phone.required" xml:space="preserve">
+    <value>رقم الموبايل مطلوب</value>
+  </data>
+  <data name="val.phone.invalid" xml:space="preserve">
+    <value>رقم موبايل مصري غير صحيح (مثال: 01012345678)</value>
+  </data>
+  <data name="val.email.invalid" xml:space="preserve">
+    <value>إيميل غير صحيح</value>
+  </data>
+  <data name="val.message.required" xml:space="preserve">
+    <value>اكتب رسالتك</value>
+  </data>
+  <data name="val.message.length" xml:space="preserve">
+    <value>الرسالة لازم تكون 10 حروف على الأقل</value>
+  </data>
+  <data name="val.address.long" xml:space="preserve">
+    <value>العنوان طويل جدًا</value>
+  </data>
+  <data name="val.notes.long" xml:space="preserve">
+    <value>الملاحظات طويلة جدًا</value>
+  </data>
+  <data name="val.product.name" xml:space="preserve">
+    <value>اسم المنتج مطلوب</value>
+  </data>
+  <data name="val.product.short" xml:space="preserve">
+    <value>الوصف المختصر مطلوب</value>
+  </data>
+  <data name="val.product.category" xml:space="preserve">
+    <value>اختار القسم</value>
+  </data>
+  <data name="val.price.range" xml:space="preserve">
+    <value>سعر غير صحيح</value>
+  </data>
+  <data name="order.status.pending" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="order.status.confirmed" xml:space="preserve">
+    <value>تم التأكيد</value>
+  </data>
+  <data name="order.status.inProduction" xml:space="preserve">
+    <value>تحت التنفيذ</value>
+  </data>
+  <data name="order.status.ready" xml:space="preserve">
+    <value>جاهز للتسليم</value>
+  </data>
+  <data name="order.status.shipped" xml:space="preserve">
+    <value>تم الشحن</value>
+  </data>
+  <data name="order.status.delivered" xml:space="preserve">
+    <value>تم التسليم</value>
+  </data>
+  <data name="order.status.cancelled" xml:space="preserve">
+    <value>ملغي</value>
+  </data>
+  <data name="admin.title" xml:space="preserve">
+    <value>لوحة التحكم</value>
+  </data>
+  <data name="admin.nav.dashboard" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="admin.nav.products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+  <data name="admin.nav.categories" xml:space="preserve">
+    <value>الأقسام</value>
+  </data>
+  <data name="admin.nav.orders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="admin.nav.customers" xml:space="preserve">
+    <value>العملاء</value>
+  </data>
+  <data name="admin.nav.messages" xml:space="preserve">
+    <value>الرسائل</value>
+  </data>
+  <data name="admin.nav.content" xml:space="preserve">
+    <value>المحتوى</value>
+  </data>
+  <data name="admin.nav.settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="admin.nav.site" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="admin.nav.logout" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="admin.kpi.orders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="admin.kpi.pending" xml:space="preserve">
+    <value>طلبات جديدة</value>
+  </data>
+  <data name="admin.kpi.revenue" xml:space="preserve">
+    <value>إجمالي الطلبات</value>
+  </data>
+  <data name="admin.kpi.products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+  <data name="admin.kpi.customers" xml:space="preserve">
+    <value>العملاء</value>
+  </data>
+  <data name="admin.kpi.messages" xml:space="preserve">
+    <value>رسائل جديدة</value>
+  </data>
+  <data name="admin.kpi.deposits" xml:space="preserve">
+    <value>عرابين متوقعة</value>
+  </data>
+  <data name="admin.recent" xml:space="preserve">
+    <value>آخر الطلبات</value>
+  </data>
+  <data name="admin.top" xml:space="preserve">
+    <value>الأكثر طلبًا</value>
+  </data>
+  <data name="admin.chart" xml:space="preserve">
+    <value>آخر ٧ أيام</value>
+  </data>
+  <data name="admin.status" xml:space="preserve">
+    <value>الطلبات حسب الحالة</value>
+  </data>
+  <data name="admin.welcome" xml:space="preserve">
+    <value>أهلاً {0}</value>
+  </data>
+  <data name="admin.quick" xml:space="preserve">
+    <value>إجراءات سريعة</value>
+  </data>
+  <data name="admin.quick.newProduct" xml:space="preserve">
+    <value>منتج جديد</value>
+  </data>
+  <data name="admin.quick.orders" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="admin.quick.settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="admin.table.name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="admin.table.price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="admin.table.category" xml:space="preserve">
+    <value>القسم</value>
+  </data>
+  <data name="admin.table.status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="admin.table.date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="admin.table.total" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="admin.table.customer" xml:space="preserve">
+    <value>العميل</value>
+  </data>
+  <data name="admin.table.actions" xml:space="preserve">
+    <value>إجراءات</value>
+  </data>
+  <data name="admin.table.image" xml:space="preserve">
+    <value>صورة</value>
+  </data>
+  <data name="admin.table.count" xml:space="preserve">
+    <value>العدد</value>
+  </data>
+  <data name="admin.table.published" xml:space="preserve">
+    <value>منشور</value>
+  </data>
+  <data name="admin.table.featured" xml:space="preserve">
+    <value>مميز</value>
+  </data>
+  <data name="admin.empty" xml:space="preserve">
+    <value>مفيش بيانات هنا لسه.</value>
+  </data>
+  <data name="admin.saved" xml:space="preserve">
+    <value>تم الحفظ</value>
+  </data>
+  <data name="admin.deleted" xml:space="preserve">
+    <value>تم الحذف</value>
+  </data>
+  <data name="admin.confirmDelete" xml:space="preserve">
+    <value>متأكد إنك عايز تحذف؟</value>
+  </data>
+  <data name="admin.search" xml:space="preserve">
+    <value>ابحث</value>
+  </data>
+  <data name="admin.filter.all" xml:space="preserve">
+    <value>كل الحالات</value>
+  </data>
+  <data name="admin.pagination.hint" xml:space="preserve">
+    <value>صفحة {0} من {1}</value>
+  </data>
+  <data name="admin.product.new" xml:space="preserve">
+    <value>منتج جديد</value>
+  </data>
+  <data name="admin.product.edit" xml:space="preserve">
+    <value>تعديل المنتج</value>
+  </data>
+  <data name="admin.product.name.ar" xml:space="preserve">
+    <value>الاسم بالعربي</value>
+  </data>
+  <data name="admin.product.name.en" xml:space="preserve">
+    <value>الاسم بالإنجليزي</value>
+  </data>
+  <data name="admin.product.slug" xml:space="preserve">
+    <value>الرابط (slug)</value>
+  </data>
+  <data name="admin.product.short.ar" xml:space="preserve">
+    <value>وصف مختصر بالعربي</value>
+  </data>
+  <data name="admin.product.short.en" xml:space="preserve">
+    <value>وصف مختصر بالإنجليزي</value>
+  </data>
+  <data name="admin.product.desc.ar" xml:space="preserve">
+    <value>الوصف بالعربي</value>
+  </data>
+  <data name="admin.product.desc.en" xml:space="preserve">
+    <value>الوصف بالإنجليزي</value>
+  </data>
+  <data name="admin.product.materials.ar" xml:space="preserve">
+    <value>الخامات بالعربي</value>
+  </data>
+  <data name="admin.product.materials.en" xml:space="preserve">
+    <value>الخامات بالإنجليزي</value>
+  </data>
+  <data name="admin.product.care.ar" xml:space="preserve">
+    <value>العناية بالعربي</value>
+  </data>
+  <data name="admin.product.care.en" xml:space="preserve">
+    <value>العناية بالإنجليزي</value>
+  </data>
+  <data name="admin.product.category" xml:space="preserve">
+    <value>القسم</value>
+  </data>
+  <data name="admin.product.basePrice" xml:space="preserve">
+    <value>السعر الأساسي</value>
+  </data>
+  <data name="admin.product.featured" xml:space="preserve">
+    <value>مميز في الرئيسية</value>
+  </data>
+  <data name="admin.product.published" xml:space="preserve">
+    <value>منشور في المتجر</value>
+  </data>
+  <data name="admin.product.colorChoice" xml:space="preserve">
+    <value>السماح باختيار اللون</value>
+  </data>
+  <data name="admin.product.engraving" xml:space="preserve">
+    <value>السماح بالنقش</value>
+  </data>
+  <data name="admin.product.photoAddOn" xml:space="preserve">
+    <value>إضافة صورة على القطعة</value>
+  </data>
+  <data name="admin.product.photoPrice" xml:space="preserve">
+    <value>سعر إضافة الصورة</value>
+  </data>
+  <data name="admin.product.sort" xml:space="preserve">
+    <value>ترتيب الظهور</value>
+  </data>
+  <data name="admin.product.sizes" xml:space="preserve">
+    <value>المقاسات</value>
+  </data>
+  <data name="admin.product.size.ar" xml:space="preserve">
+    <value>المقاس بالعربي</value>
+  </data>
+  <data name="admin.product.size.en" xml:space="preserve">
+    <value>المقاس بالإنجليزي</value>
+  </data>
+  <data name="admin.product.size.price" xml:space="preserve">
+    <value>السعر</value>
+  </data>
+  <data name="admin.product.colors" xml:space="preserve">
+    <value>الألوان</value>
+  </data>
+  <data name="admin.product.color.ar" xml:space="preserve">
+    <value>اللون بالعربي</value>
+  </data>
+  <data name="admin.product.color.en" xml:space="preserve">
+    <value>اللون بالإنجليزي</value>
+  </data>
+  <data name="admin.product.color.hex" xml:space="preserve">
+    <value>كود اللون</value>
+  </data>
+  <data name="admin.product.images" xml:space="preserve">
+    <value>الصور</value>
+  </data>
+  <data name="admin.product.images.hint" xml:space="preserve">
+    <value>اختار صورة أو أكتر — المعاينة بتظهر قبل الحفظ.</value>
+  </data>
+  <data name="admin.product.images.current" xml:space="preserve">
+    <value>الصور الحالية</value>
+  </data>
+  <data name="admin.product.images.delete" xml:space="preserve">
+    <value>حذف الصورة</value>
+  </data>
+  <data name="admin.product.save" xml:space="preserve">
+    <value>حفظ المنتج</value>
+  </data>
+  <data name="admin.product.upload.preview" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
+  <data name="admin.product.upload.notImage" xml:space="preserve">
+    <value>الملف ده مش صورة. اختار jpg أو png أو webp.</value>
+  </data>
+  <data name="admin.product.upload.tooBig" xml:space="preserve">
+    <value>الصورة أكبر من 8 ميجا.</value>
+  </data>
+  <data name="admin.product.addSize" xml:space="preserve">
+    <value>إضافة مقاس</value>
+  </data>
+  <data name="admin.product.addColor" xml:space="preserve">
+    <value>إضافة لون</value>
+  </data>
+  <data name="admin.product.engravingHint" xml:space="preserve">
+    <value>ملاحظة تحت خانة النقش</value>
+  </data>
+  <data name="admin.product.notfound" xml:space="preserve">
+    <value>المنتج مش موجود</value>
+  </data>
+  <data name="admin.product.deleteInUse" xml:space="preserve">
+    <value>المنتج ده موجود في طلبات، فمش ينفع يتحذف. استخدم إخفاء بدل الحذف.</value>
+  </data>
+  <data name="admin.product.hide" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="admin.product.show" xml:space="preserve">
+    <value>نشر</value>
+  </data>
+  <data name="admin.product.saved" xml:space="preserve">
+    <value>تم حفظ المنتج</value>
+  </data>
+  <data name="admin.category.new" xml:space="preserve">
+    <value>قسم جديد</value>
+  </data>
+  <data name="admin.category.edit" xml:space="preserve">
+    <value>تعديل القسم</value>
+  </data>
+  <data name="admin.category.name.ar" xml:space="preserve">
+    <value>الاسم بالعربي</value>
+  </data>
+  <data name="admin.category.name.en" xml:space="preserve">
+    <value>الاسم بالإنجليزي</value>
+  </data>
+  <data name="admin.category.short.ar" xml:space="preserve">
+    <value>وصف مختصر بالعربي</value>
+  </data>
+  <data name="admin.category.short.en" xml:space="preserve">
+    <value>وصف مختصر بالإنجليزي</value>
+  </data>
+  <data name="admin.category.desc.ar" xml:space="preserve">
+    <value>الوصف بالعربي</value>
+  </data>
+  <data name="admin.category.desc.en" xml:space="preserve">
+    <value>الوصف بالإنجليزي</value>
+  </data>
+  <data name="admin.category.image" xml:space="preserve">
+    <value>صورة القسم</value>
+  </data>
+  <data name="admin.category.sort" xml:space="preserve">
+    <value>الترتيب</value>
+  </data>
+  <data name="admin.category.active" xml:space="preserve">
+    <value>مفعل</value>
+  </data>
+  <data name="admin.category.products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+  <data name="admin.category.hasProducts" xml:space="preserve">
+    <value>القسم ده لسه فيه منتجات. انقلهم أو احذفهم الأول.</value>
+  </data>
+  <data name="admin.category.saved" xml:space="preserve">
+    <value>تم حفظ القسم</value>
+  </data>
+  <data name="admin.order.number" xml:space="preserve">
+    <value>رقم الطلب</value>
+  </data>
+  <data name="admin.order.customer" xml:space="preserve">
+    <value>العميل</value>
+  </data>
+  <data name="admin.order.phone" xml:space="preserve">
+    <value>الموبايل</value>
+  </data>
+  <data name="admin.order.status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="admin.order.total" xml:space="preserve">
+    <value>الإجمالي</value>
+  </data>
+  <data name="admin.order.deposit" xml:space="preserve">
+    <value>العربون</value>
+  </data>
+  <data name="admin.order.items" xml:space="preserve">
+    <value>القطع</value>
+  </data>
+  <data name="admin.order.notes" xml:space="preserve">
+    <value>ملاحظات</value>
+  </data>
+  <data name="admin.order.updateStatus" xml:space="preserve">
+    <value>تحديث الحالة</value>
+  </data>
+  <data name="admin.order.whatsapp" xml:space="preserve">
+    <value>واتساب</value>
+  </data>
+  <data name="admin.order.details" xml:space="preserve">
+    <value>تفاصيل الطلب</value>
+  </data>
+  <data name="admin.order.address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="admin.order.date" xml:space="preserve">
+    <value>تاريخ الطلب</value>
+  </data>
+  <data name="admin.order.adminNote" xml:space="preserve">
+    <value>ملاحظة داخلية</value>
+  </data>
+  <data name="admin.order.notfound" xml:space="preserve">
+    <value>الطلب مش موجود</value>
+  </data>
+  <data name="admin.order.updated" xml:space="preserve">
+    <value>تم تحديث الطلب</value>
+  </data>
+  <data name="admin.customer.orders" xml:space="preserve">
+    <value>عدد الطلبات</value>
+  </data>
+  <data name="admin.customer.spent" xml:space="preserve">
+    <value>إجمالي الشراء</value>
+  </data>
+  <data name="admin.customer.since" xml:space="preserve">
+    <value>عميل من</value>
+  </data>
+  <data name="admin.message.from" xml:space="preserve">
+    <value>من</value>
+  </data>
+  <data name="admin.message.read" xml:space="preserve">
+    <value>مقروء</value>
+  </data>
+  <data name="admin.message.unread" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="admin.message.markRead" xml:space="preserve">
+    <value>تعليم كمقروء</value>
+  </data>
+  <data name="admin.message.reply" xml:space="preserve">
+    <value>رد على واتساب</value>
+  </data>
+  <data name="admin.content.title" xml:space="preserve">
+    <value>إدارة المحتوى</value>
+  </data>
+  <data name="admin.content.slides" xml:space="preserve">
+    <value>السلايدر</value>
+  </data>
+  <data name="admin.content.process" xml:space="preserve">
+    <value>خطوات التصنيع</value>
+  </data>
+  <data name="admin.content.faqs" xml:space="preserve">
+    <value>الأسئلة الشائعة</value>
+  </data>
+  <data name="admin.content.testimonials" xml:space="preserve">
+    <value>آراء العملاء</value>
+  </data>
+  <data name="admin.content.add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="admin.content.active" xml:space="preserve">
+    <value>مفعل</value>
+  </data>
+  <data name="admin.content.saved" xml:space="preserve">
+    <value>تم الحفظ</value>
+  </data>
+  <data name="admin.settings.title" xml:space="preserve">
+    <value>إعدادات الموقع</value>
+  </data>
+  <data name="admin.settings.brand" xml:space="preserve">
+    <value>البراند</value>
+  </data>
+  <data name="admin.settings.contact" xml:space="preserve">
+    <value>التواصل</value>
+  </data>
+  <data name="admin.settings.social" xml:space="preserve">
+    <value>السوشيال ميديا</value>
+  </data>
+  <data name="admin.settings.order" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="admin.settings.design" xml:space="preserve">
+    <value>التصميم</value>
+  </data>
+  <data name="admin.settings.save" xml:space="preserve">
+    <value>حفظ الإعدادات</value>
+  </data>
+  <data name="admin.settings.saved" xml:space="preserve">
+    <value>تم حفظ الإعدادات</value>
+  </data>
+  <data name="admin.settings.hint" xml:space="preserve">
+    <value>اسم البراند بيتغير من هنا مرة واحدة وبيظهر في كل صفحات الموقع.</value>
+  </data>
+</root>

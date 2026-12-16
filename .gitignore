@@ -1,0 +1,46 @@
+## Build output
+bin/
+obj/
+publish/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+## Test / coverage
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+
+## Local database files (SQLite fallback mode)
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+
+## User uploads (runtime product images)
+wwwroot/uploads/*
+!wwwroot/uploads/.gitkeep
+
+## Local secrets / machine-specific settings
+appsettings.Local.json
+appsettings.*.Local.json
+*.env
+.env
+
+## OS junk
+.DS_Store
+Thumbs.db

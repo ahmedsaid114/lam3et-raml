@@ -1,0 +1,87 @@
+@model OrderDetailsViewModel
+@{
+    ViewData["Title"] = L["admin.order.details"].Value;
+    var order = Model.Order;
+}
+
+<div class="form-grid">
+    <div class="form-main">
+        <section class="panel">
+            <header class="panel__head">
+                <h2 class="mono">@order.OrderNumber</h2>
+                <span class="pill pill--@order.Status.ToString().ToLowerInvariant()">@L[StatusText.Key(order.Status)]</span>
+            </header>
+            <div class="kv">
+                <div><span>@L["admin.order.customer"]</span><strong>@order.CustomerName</strong></div>
+                <div><span>@L["admin.order.phone"]</span><strong class="mono">@order.Phone</strong></div>
+                @if (!string.IsNullOrWhiteSpace(order.Email)) { <div><span>@L["checkout.email"]</span><strong>@order.Email</strong></div> }
+                @if (!string.IsNullOrWhiteSpace(order.City)) { <div><span>@L["checkout.city"]</span><strong>@order.City</strong></div> }
+                @if (!string.IsNullOrWhiteSpace(order.Address)) { <div><span>@L["admin.order.address"]</span><strong>@order.Address</strong></div> }
+                <div><span>@L["admin.order.date"]</span><strong class="mono">@order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</strong></div>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(order.Notes))
+            {
+                <p class="note"><strong>@L["admin.order.notes"]:</strong> @order.Notes</p>
+            }
+        </section>
+
+        <section class="panel">
+            <header class="panel__head"><h2>@L["admin.order.items"]</h2></header>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>@L["admin.table.name"]</th>
+                        <th>@L["product.size"]</th>
+                        <th>@L["product.color"]</th>
+                        <th>@L["product.engraving"]</th>
+                        <th>@L["common.quantity"]</th>
+                        <th>@L["common.total"]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in order.Items)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td>@item.SizeLabel</td>
+                            <td>@item.ColorName</td>
+                            <td>@item.EngravingText</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.LineTotal.ToString("N0") @L["common.currency"]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <dl class="totals totals--admin">
+                <div><dt>@L["common.subtotal"]</dt><dd>@order.Subtotal.ToString("N0") @L["common.currency"]</dd></div>
+                <div><dt>@L["common.shipping"]</dt><dd>@order.ShippingFee.ToString("N0") @L["common.currency"]</dd></div>
+                <div class="totals__grand"><dt>@L["common.total"]</dt><dd>@order.Total.ToString("N0") @L["common.currency"]</dd></div>
+                <div class="totals__deposit"><dt>@L["common.deposit"] @order.DepositPercent%</dt><dd>@order.DepositAmount.ToString("N0") @L["common.currency"]</dd></div>
+            </dl>
+        </section>
+    </div>
+
+    <aside class="form-side">
+        <section class="panel">
+            <header class="panel__head"><h2>@L["admin.order.updateStatus"]</h2></header>
+            <form method="post" asp-area="Admin" asp-controller="Orders" asp-action="UpdateStatus" asp-route-id="@order.Id">
+                @Html.AntiForgeryToken()
+                <div class="field">
+                    <select name="status">
+                        @foreach (OrderStatus value in Enum.GetValues(typeof(OrderStatus)))
+                        {
+                            <option value="@value" selected="@(order.Status == value)">@L[StatusText.Key(value)]</option>
+                        }
+                    </select>
+                </div>
+                <div class="field">
+                    <label>@L["admin.order.adminNote"]</label>
+                    <textarea name="adminNote" rows="3">@order.AdminNote</textarea>
+                </div>
+                <button class="btn btn--solid btn--block" type="submit">@L["common.save"]</button>
+            </form>
+        </section>
+        <a class="btn btn--block" href="@Model.WhatsAppUrl" target="_blank" rel="noopener">@L["admin.order.whatsapp"]</a>
+        <a class="btn btn--block" asp-area="Admin" asp-controller="Orders" asp-action="Index">@L["common.back"]</a>
+    </aside>
+</div>

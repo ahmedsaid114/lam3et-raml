@@ -1,0 +1,62 @@
+@model TrackOrderViewModel
+@{
+    ViewData["Title"] = L["track.title"].Value;
+}
+
+<section class="page-head page-head--tight">
+    <div class="shell">
+        <h1>@L["track.title"]</h1>
+    </div>
+</section>
+
+<section class="section section--flush">
+    <div class="shell shell--narrow">
+        <form class="track-form" method="post" asp-controller="Track" asp-action="Index">
+            @Html.AntiForgeryToken()
+            <div class="field">
+                <label for="orderNumber">@L["track.number"]</label>
+                <input id="orderNumber" name="orderNumber" value="@Model.OrderNumber" placeholder="RA-261214-001" />
+            </div>
+            <div class="field">
+                <label for="phone">@L["track.phone"]</label>
+                <input id="phone" name="phone" inputmode="tel" placeholder="01012345678" />
+            </div>
+            <button class="btn btn--solid" type="submit">@L["track.submit"]</button>
+        </form>
+
+        @if (Model.Error == "notfound")
+        {
+            <div class="toast-inline toast-inline--error">@L["track.notfound"]</div>
+        }
+
+        @if (Model.Order != null)
+        {
+            <div class="track-result">
+                <div class="track-result__head">
+                    <div>
+                        <span class="muted">@L["track.number"]</span>
+                        <strong class="mono">@Model.Order.OrderNumber</strong>
+                    </div>
+                    <span class="pill pill--@Model.Order.Status.ToString().ToLowerInvariant()">@L[StatusText.Key(Model.Order.Status)]</span>
+                </div>
+                <dl class="totals">
+                    <div><dt>@L["track.date"]</dt><dd>@Model.Order.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy")</dd></div>
+                    <div><dt>@L["common.total"]</dt><dd>@Model.Order.Total.ToString("N0") @L["common.currency"]</dd></div>
+                    <div><dt>@L["common.deposit"]</dt><dd>@Model.Order.DepositAmount.ToString("N0") @L["common.currency"]</dd></div>
+                </dl>
+                <ul class="mini-lines">
+                    @foreach (var item in Model.Order.Items)
+                    {
+                        <li>
+                            <img src="@(item.ImageUrl ?? "/images/site/placeholder.svg")" alt="" width="64" height="80" />
+                            <div>
+                                <strong>@item.ProductName</strong>
+                                <span>@item.SizeLabel · @item.Quantity × @item.UnitPrice.ToString("N0") @L["common.currency"]</span>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</section>

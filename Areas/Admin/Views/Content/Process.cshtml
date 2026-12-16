@@ -1,0 +1,62 @@
+@model List<ProcessStep>
+@{
+    ViewData["Title"] = L["admin.content.process"].Value;
+}
+
+<nav class="tabs">
+    <a asp-area="Admin" asp-controller="Content" asp-action="Slides">@L["admin.content.slides"]</a>
+    <a class="is-on" asp-area="Admin" asp-controller="Content" asp-action="Process">@L["admin.content.process"]</a>
+    <a asp-area="Admin" asp-controller="Content" asp-action="Faqs">@L["admin.content.faqs"]</a>
+    <a asp-area="Admin" asp-controller="Content" asp-action="Testimonials">@L["admin.content.testimonials"]</a>
+</nav>
+
+<div class="content-grid">
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr><th>#</th><th>@L["admin.table.name"]</th><th>@L["admin.content.active"]</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var step in Model)
+                {
+                    <tr>
+                        <td>@step.SortOrder</td>
+                        <td><strong>@step.Title</strong><div class="muted">@step.TitleEn</div></td>
+                        <td><span class="tag @(step.IsActive ? "tag--ok" : "tag--off")">@(step.IsActive ? L["common.yes"].Value : L["common.no"].Value)</span></td>
+                        <td class="actions">
+                            <a class="btn btn--tiny" asp-area="Admin" asp-controller="Content" asp-action="Process" asp-route-edit="@step.Id">@L["common.edit"]</a>
+                            <form method="post" asp-area="Admin" asp-controller="Content" asp-action="DeleteProcess" asp-route-id="@step.Id" data-confirm="@L["admin.confirmDelete"]">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn--tiny btn--danger" type="submit">@L["common.delete"]</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @{
+        var editId = (int?)ViewData["EditId"] ?? 0;
+        var current = Model.FirstOrDefault(s => s.Id == editId) ?? new ProcessStep { IsActive = true, SortOrder = Model.Count + 1 };
+    }
+    <form class="panel" method="post" asp-area="Admin" asp-controller="Content" asp-action="SaveProcess">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@current.Id" />
+        <header class="panel__head"><h2>@(current.Id > 0 ? L["common.edit"].Value : L["admin.content.add"].Value)</h2></header>
+        <div class="form-row">
+            <div class="field"><label>@L["admin.table.name"] (AR)</label><input name="Title" value="@current.Title" dir="rtl" required /></div>
+            <div class="field"><label>@L["admin.table.name"] (EN)</label><input name="TitleEn" value="@current.TitleEn" dir="ltr" /></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label>Description (AR)</label><textarea name="Description" rows="3" dir="rtl">@current.Description</textarea></div>
+            <div class="field"><label>Description (EN)</label><textarea name="DescriptionEn" rows="3" dir="ltr">@current.DescriptionEn</textarea></div>
+        </div>
+        <div class="form-row">
+            <div class="field"><label>Icon</label><input name="IconKey" value="@current.IconKey" dir="ltr" /></div>
+            <div class="field"><label>@L["admin.category.sort"]</label><input name="SortOrder" type="number" value="@current.SortOrder" /></div>
+        </div>
+        <label class="check"><input type="checkbox" name="IsActive" value="true" @(current.IsActive ? "checked" : "") /><span>@L["admin.content.active"]</span></label>
+        <button class="btn btn--solid btn--block" type="submit">@L["common.save"]</button>
+    </form>
+</div>

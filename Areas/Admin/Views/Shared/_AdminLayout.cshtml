@@ -1,0 +1,75 @@
+@using System.Globalization
+@inject ISettingsService Settings
+@{
+    var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var isRtl = culture == "ar";
+    var brandName = await Settings.GetAsync(SiteSetting.Keys.BrandName, "لمعة رمل");
+    var brandLatin = await Settings.GetAsync(SiteSetting.Keys.BrandLatinName, "Lam3et Raml");
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var pageTitle = ViewData["Title"] as string ?? L["admin.title"].Value;
+    var returnUrl = $"{Context.Request.Path}{Context.Request.QueryString}";
+}
+<!DOCTYPE html>
+<html lang="@culture" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@pageTitle — @brandName</title>
+    <link rel="stylesheet" href="~/fonts/fonts.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+    <div class="adm">
+        <aside class="adm__side" id="admSide">
+            <a class="adm__brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                <span class="adm__brand-ar">@brandName</span>
+                <span class="adm__brand-lat">@brandLatin</span>
+            </a>
+            <nav class="adm__nav">
+                <a class="@(controller == "Dashboard" ? "is-on" : "")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">@L["admin.nav.dashboard"]</a>
+                <a class="@(controller == "Products" ? "is-on" : "")" asp-area="Admin" asp-controller="Products" asp-action="Index">@L["admin.nav.products"]</a>
+                <a class="@(controller == "Categories" ? "is-on" : "")" asp-area="Admin" asp-controller="Categories" asp-action="Index">@L["admin.nav.categories"]</a>
+                <a class="@(controller == "Orders" ? "is-on" : "")" asp-area="Admin" asp-controller="Orders" asp-action="Index">@L["admin.nav.orders"]</a>
+                <a class="@(controller == "Customers" ? "is-on" : "")" asp-area="Admin" asp-controller="Customers" asp-action="Index">@L["admin.nav.customers"]</a>
+                <a class="@(controller == "Messages" ? "is-on" : "")" asp-area="Admin" asp-controller="Messages" asp-action="Index">@L["admin.nav.messages"]</a>
+                <a class="@(controller == "Content" ? "is-on" : "")" asp-area="Admin" asp-controller="Content" asp-action="Slides">@L["admin.nav.content"]</a>
+                <a class="@(controller == "Settings" ? "is-on" : "")" asp-area="Admin" asp-controller="Settings" asp-action="Index">@L["admin.nav.settings"]</a>
+            </nav>
+            <div class="adm__side-foot">
+                <a asp-area="" asp-controller="Home" asp-action="Index" target="_blank">@L["admin.nav.site"]</a>
+                <a href="/Language/Set?culture=@(isRtl ? "en" : "ar")&returnUrl=@Uri.EscapeDataString(returnUrl)">@L["lang.switch"]</a>
+            </div>
+        </aside>
+
+        <div class="adm__main">
+            <header class="adm__top">
+                <button type="button" class="adm__burger" id="admBurger" aria-label="menu">☰</button>
+                <h1>@pageTitle</h1>
+                <div class="adm__user">
+                    <a class="adm__icon-link" asp-area="Identity" asp-controller="Account" asp-action="ChangePassword" title="@L["auth.change.title"]">⚿</a>
+                    <form method="post" asp-area="Identity" asp-controller="Account" asp-action="Logout">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="adm__icon-link" title="@L["auth.logout"]">⏻</button>
+                    </form>
+                </div>
+            </header>
+
+            @if (TempData["AdminMessage"] is string message)
+            {
+                <div class="adm__flash">@(message == "deleted" ? L["admin.deleted"].Value : message == "settings" ? L["admin.settings.saved"].Value : L["admin.saved"].Value)</div>
+            }
+            @if (TempData["AdminError"] is string error)
+            {
+                <div class="adm__flash adm__flash--error">@(error == "inUse" ? L["admin.product.deleteInUse"].Value : L["admin.category.hasProducts"].Value)</div>
+            }
+
+            <div class="adm__content">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

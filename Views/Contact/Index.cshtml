@@ -1,0 +1,87 @@
+@model ContactViewModel
+@{
+    ViewData["Title"] = L["contact.title"].Value;
+    var whatsapp = ViewData["WhatsApp"] as string ?? "201000000000";
+}
+
+<section class="page-head">
+    <div class="shell">
+        <h1>@L["contact.title"]</h1>
+        <p class="page-head__lead">@L["contact.intro"]</p>
+    </div>
+</section>
+
+<section class="section section--flush">
+    <div class="shell contact">
+        <form class="contact__form" method="post" asp-controller="Contact" asp-action="Index">
+            @Html.AntiForgeryToken()
+            @if (TempData["ContactSent"] != null)
+            {
+                <div class="toast-inline">@L["contact.success"]</div>
+            }
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+            <div class="field-row">
+                <div class="field">
+                    <label asp-for="Name">@L["checkout.name"]</label>
+                    <input asp-for="Name" />
+                    <span asp-validation-for="Name" class="field__error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Phone">@L["checkout.phone"]</label>
+                    <input asp-for="Phone" inputmode="tel" />
+                    <span asp-validation-for="Phone" class="field__error"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Email">@L["checkout.email"] <span class="muted">(@L["common.optional"])</span></label>
+                <input asp-for="Email" inputmode="email" />
+                <span asp-validation-for="Email" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Subject">@L["contact.form.title"]</label>
+                <input asp-for="Subject" />
+            </div>
+            <div class="field">
+                <label asp-for="Body">@L["contact.form.title"]</label>
+                <textarea asp-for="Body" rows="5"></textarea>
+                <span asp-validation-for="Body" class="field__error"></span>
+            </div>
+            <button class="btn btn--solid btn--lg" type="submit">@L["contact.form.title"]</button>
+        </form>
+
+        <aside class="contact__info">
+            <a class="contact__card" href="https://wa.me/@whatsapp" target="_blank" rel="noopener">
+                <span class="contact__label">@L["contact.whatsapp"]</span>
+                <strong>+@whatsapp</strong>
+            </a>
+            @if (!string.IsNullOrWhiteSpace(ViewData["Phone"] as string))
+            {
+                <div class="contact__card">
+                    <span class="contact__label">@L["contact.phone"]</span>
+                    <strong>@ViewData["Phone"]</strong>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(ViewData["Email"] as string))
+            {
+                <div class="contact__card">
+                    <span class="contact__label">@L["contact.email"]</span>
+                    <strong>@ViewData["Email"]</strong>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(ViewData["Address"] as string))
+            {
+                <div class="contact__card">
+                    <span class="contact__label">@L["contact.address"]</span>
+                    <strong>@ViewData["Address"]</strong>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(ViewData["Hours"] as string))
+            {
+                <div class="contact__card">
+                    <span class="contact__label">@L["contact.hours"]</span>
+                    <strong>@ViewData["Hours"]</strong>
+                </div>
+            }
+        </aside>
+    </div>
+</section>

@@ -1,0 +1,108 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = L["admin.title"].Value;
+    var maxOrders = Model.OrdersByDay.Count > 0 ? Math.Max(1, Model.OrdersByDay.Max(p => p.Value)) : 1;
+    var totalStatus = Math.Max(1, Model.StatusBreakdown.Sum(s => s.Value));
+}
+
+<div class="kpis">
+    <article class="kpi">
+        <span class="kpi__label">@L["admin.kpi.revenue"]</span>
+        <strong class="kpi__value">@Model.RevenueTotal.ToString("N0") <small>@L["common.currency"]</small></strong>
+        <span class="kpi__note">@L["admin.kpi.deposits"]: @Model.DepositsExpected.ToString("N0")</span>
+    </article>
+    <article class="kpi">
+        <span class="kpi__label">@L["admin.kpi.orders"]</span>
+        <strong class="kpi__value">@Model.OrdersCount</strong>
+        <span class="kpi__note">@L["admin.kpi.pending"]: @Model.PendingOrdersCount</span>
+    </article>
+    <article class="kpi">
+        <span class="kpi__label">@L["admin.kpi.products"]</span>
+        <strong class="kpi__value">@Model.PublishedProductsCount<small>/@Model.ProductsCount</small></strong>
+        <span class="kpi__note">@L["admin.nav.categories"]: @Model.CategoriesCount</span>
+    </article>
+    <article class="kpi">
+        <span class="kpi__label">@L["admin.kpi.customers"]</span>
+        <strong class="kpi__value">@Model.CustomersCount</strong>
+        <span class="kpi__note">@L["admin.kpi.messages"]: @Model.UnreadMessages</span>
+    </article>
+</div>
+
+<div class="panels">
+    <section class="panel panel--wide">
+        <header class="panel__head">
+            <h2>@L["admin.chart"]</h2>
+        </header>
+        <div class="chart" role="img" aria-label="@L["admin.chart"]">
+            @foreach (var point in Model.OrdersByDay)
+            {
+                <div class="chart__col">
+                    <span class="chart__bar" style="--h:@(Math.Max(4, point.Value * 100 / maxOrders))%">
+                        <span class="chart__val">@point.Value</span>
+                    </span>
+                    <span class="chart__label">@point.Label</span>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="panel">
+        <header class="panel__head">
+            <h2>@L["admin.status"]</h2>
+        </header>
+        <ul class="status-list">
+            @foreach (var slice in Model.StatusBreakdown)
+            {
+                <li>
+                    <span class="status-list__dot" style="--c:@slice.Color"></span>
+                    <span class="status-list__name">@L[StatusText.Key(slice.Label)]</span>
+                    <span class="status-list__value">@slice.Value</span>
+                    <span class="status-list__bar"><span style="--w:@(slice.Value * 100 / totalStatus)%; --c:@slice.Color"></span></span>
+                </li>
+            }
+        </ul>
+    </section>
+</div>
+
+<div class="panels">
+    <section class="panel panel--wide">
+        <header class="panel__head">
+            <h2>@L["admin.recent"]</h2>
+            <a asp-area="Admin" asp-controller="Orders" asp-action="Index">@L["common.viewAll"]</a>
+        </header>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>@L["admin.order.number"]</th>
+                    <th>@L["admin.table.customer"]</th>
+                    <th>@L["admin.table.total"]</th>
+                    <th>@L["admin.table.status"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.RecentOrders)
+                {
+                    <tr>
+                        <td class="mono">@order.OrderNumber</td>
+                        <td>@order.CustomerName</td>
+                        <td>@order.Total.ToString("N0") @L["common.currency"]</td>
+                        <td><span class="pill pill--@order.Status.ToString().ToLowerInvariant()">@L[StatusText.Key(order.Status)]</span></td>
+                        <td><a asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">@L["common.details"]</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <section class="panel">
+        <header class="panel__head">
+            <h2>@L["admin.quick"]</h2>
+        </header>
+        <div class="quick">
+            <a class="btn btn--solid btn--block" asp-area="Admin" asp-controller="Products" asp-action="Create">@L["admin.quick.newProduct"]</a>
+            <a class="btn btn--block" asp-area="Admin" asp-controller="Orders" asp-action="Index">@L["admin.quick.orders"]</a>
+            <a class="btn btn--block" asp-area="Admin" asp-controller="Settings" asp-action="Index">@L["admin.quick.settings"]</a>
+        </div>
+    </section>
+</div>

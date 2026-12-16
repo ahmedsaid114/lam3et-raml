@@ -1,0 +1,82 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = L["checkout.title"].Value;
+}
+
+<section class="page-head page-head--tight">
+    <div class="shell">
+        <h1>@L["checkout.title"]</h1>
+        <p class="page-head__lead">@L["checkout.note"]</p>
+    </div>
+</section>
+
+<section class="section section--flush">
+    <div class="shell checkout">
+        <form class="checkout__form" method="post" asp-controller="Checkout" asp-action="Index" novalidate>
+            @Html.AntiForgeryToken()
+            <h2>@L["checkout.form.title"]</h2>
+            <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+            <div class="field">
+                <label asp-for="CustomerName">@L["checkout.name"]</label>
+                <input asp-for="CustomerName" autocomplete="name" />
+                <span asp-validation-for="CustomerName" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Phone">@L["checkout.phone"]</label>
+                <input asp-for="Phone" inputmode="tel" autocomplete="tel" placeholder="01012345678" />
+                <span asp-validation-for="Phone" class="field__error"></span>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label asp-for="Email">@L["checkout.email"] <span class="muted">(@L["common.optional"])</span></label>
+                    <input asp-for="Email" inputmode="email" autocomplete="email" />
+                    <span asp-validation-for="Email" class="field__error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="City">@L["checkout.city"]</label>
+                    <input asp-for="City" autocomplete="address-level1" />
+                    <span asp-validation-for="City" class="field__error"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Address">@L["checkout.address"]</label>
+                <textarea asp-for="Address" rows="2" autocomplete="street-address"></textarea>
+                <span asp-validation-for="Address" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Notes">@L["checkout.notes"]</label>
+                <textarea asp-for="Notes" rows="3"></textarea>
+                <span asp-validation-for="Notes" class="field__error"></span>
+            </div>
+
+            <button class="btn btn--solid btn--lg btn--block" type="submit">@L["checkout.submit"]</button>
+            <p class="checkout__agree">@L["checkout.agree"]</p>
+        </form>
+
+        <aside class="checkout__summary">
+            <h2>@L["checkout.summary"]</h2>
+            <ul class="mini-lines">
+                @foreach (var line in Model.Cart.Lines)
+                {
+                    <li>
+                        <img src="@(line.ImageUrl ?? "/images/site/placeholder.svg")" alt="" width="80" height="100" />
+                        <div>
+                            <strong>@line.LocalizedName</strong>
+                            <span>@line.Quantity × @line.UnitPrice.ToString("N0") @L["common.currency"]</span>
+                        </div>
+                    </li>
+                }
+            </ul>
+            <dl class="totals">
+                <div><dt>@L["common.subtotal"]</dt><dd>@Model.Cart.Subtotal.ToString("N0") @L["common.currency"]</dd></div>
+                <div>
+                    <dt>@L["common.shipping"]</dt>
+                    <dd>@(Model.Cart.ShippingFee == 0 ? L["common.free"].Value : Model.Cart.ShippingFee.ToString("N0") + " " + L["common.currency"].Value)</dd>
+                </div>
+                <div class="totals__grand"><dt>@L["common.total"]</dt><dd>@Model.Cart.Total.ToString("N0") @L["common.currency"]</dd></div>
+                <div class="totals__deposit"><dt>@L["common.deposit"] @Model.Cart.DepositPercent%</dt><dd>@Model.Cart.Deposit.ToString("N0") @L["common.currency"]</dd></div>
+            </dl>
+        </aside>
+    </div>
+</section>

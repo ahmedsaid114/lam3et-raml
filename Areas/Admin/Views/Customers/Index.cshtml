@@ -1,0 +1,46 @@
+@model List<ResinArt.Areas.Admin.Controllers.CustomersController.CustomerRow>
+@{
+    ViewData["Title"] = L["admin.nav.customers"].Value;
+    var search = ViewData["Search"] as string;
+}
+
+<div class="toolbar">
+    <form method="get" class="toolbar__search">
+        <input type="search" name="search" value="@search" placeholder="@L["admin.search"]" />
+        <button class="btn btn--tiny" type="submit">@L["admin.search"]</button>
+    </form>
+    <p class="muted">@Model.Count</p>
+</div>
+
+<div class="table-wrap">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>@L["admin.table.customer"]</th>
+                <th>@L["admin.order.phone"]</th>
+                <th>@L["checkout.city"]</th>
+                <th>@L["admin.customer.orders"]</th>
+                <th>@L["admin.customer.spent"]</th>
+                <th>@L["admin.customer.since"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var customer in Model)
+            {
+                <tr>
+                    <td><strong>@customer.Name</strong></td>
+                    <td class="mono">@customer.Phone</td>
+                    <td>@customer.City</td>
+                    <td>@customer.Orders</td>
+                    <td>@customer.Spent.ToString("N0") @L["common.currency"]</td>
+                    <td class="mono">@customer.Since.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="muted">@L["admin.empty"]</p>
+}

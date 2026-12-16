@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = L["about.title"].Value;
+    var isArabic = LocalizationExtensions.IsArabic;
+    var about = isArabic ? ViewData["AboutText"] as string : (ViewData["AboutTextEn"] as string ?? ViewData["AboutText"] as string);
+}
+
+<section class="page-head">
+    <div class="shell">
+        <h1>@L["about.title"]</h1>
+        <p class="page-head__lead">@about</p>
+    </div>
+</section>
+
+<section class="section section--flush">
+    <div class="shell about">
+        <figure class="about__media reveal">
+            <img src="/images/site/studio-1.jpg" alt="@L["about.title"]" width="1200" height="900" />
+        </figure>
+        <div class="about__body reveal">
+            <h2>@L["about.process"]</h2>
+            <p>@L["home.process.sub"]</p>
+            <p>@L["product.delivery"]</p>
+            <a class="btn btn--solid" asp-controller="Shop" asp-action="Index">@L["nav.shop"]</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="shell">
+        <div class="about__gallery">
+            <img src="/images/site/process-pour.jpg" alt="" loading="lazy" width="800" height="1000" class="reveal" />
+            <img src="/images/site/process-mix.jpg" alt="" loading="lazy" width="800" height="1000" class="reveal" />
+            <img src="/images/site/process-torch.jpg" alt="" loading="lazy" width="800" height="1000" class="reveal" />
+            <img src="/images/site/studio-2.jpg" alt="" loading="lazy" width="800" height="1000" class="reveal" />
+        </div>
+    </div>
+</section>

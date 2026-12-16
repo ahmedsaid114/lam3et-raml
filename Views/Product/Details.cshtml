@@ -1,0 +1,171 @@
+@model ProductViewModel
+@{
+    var product = Model.Product;
+    ViewData["Title"] = product.LocalizedName();
+    var images = product.Images.OrderBy(i => i.SortOrder).ToList();
+    var sizes = product.Sizes.OrderBy(s => s.SortOrder).ToList();
+    var colors = product.ColorOptions.OrderBy(c => c.SortOrder).ToList();
+    var defaultSize = sizes.FirstOrDefault(s => s.IsDefault) ?? sizes.FirstOrDefault();
+    var price = defaultSize?.Price ?? product.BasePrice;
+    var deposit = Math.Round(price * Model.DepositPercent / 100m, 2);
+}
+
+<section class="pdp">
+    <div class="shell pdp__grid">
+        <div class="pdp__gallery">
+            <div class="pdp__main">
+                <img id="pdpMain" src="@(images.FirstOrDefault()?.Url ?? "/images/site/placeholder.svg")" alt="@product.LocalizedName()" width="1200" height="1500" />
+                <span class="pdp__glow" aria-hidden="true"></span>
+            </div>
+            @if (images.Count > 1)
+            {
+                <div class="pdp__thumbs">
+                    @foreach (var image in images)
+                    {
+                        <button type="button" class="pdp__thumb" data-thumb data-src="@image.Url" aria-label="@product.LocalizedName()">
+                            <img src="@image.Url" alt="" loading="lazy" width="200" height="250" />
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="pdp__info">
+            <nav class="crumbs" aria-label="breadcrumb">
+                <a asp-controller="Shop" asp-action="Index">@L["nav.shop"]</a>
+                <span aria-hidden="true">/</span>
+                <a asp-controller="Shop" asp-action="Index" asp-route-category="@product.Category?.Slug">@product.Category?.LocalizedName()</a>
+            </nav>
+            <h1 class="pdp__title">@product.LocalizedName()</h1>
+            <p class="pdp__lead">@product.LocalizedShortDescription()</p>
+
+            <form class="customizer" method="post" asp-controller="Cart" asp-action="Add" data-customizer data-deposit="@Model.DepositPercent" data-addon="@(product.AllowPhotoAddOn ? product.PhotoAddOnPrice : 0)">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="productId" value="@product.Id" />
+
+                @if (sizes.Count > 0)
+                {
+                    <fieldset class="field">
+                        <legend>@L["product.size"]</legend>
+                        <div class="options options--size">
+                            @foreach (var size in sizes)
+                            {
+                                <label class="option">
+                                    <input type="radio" name="sizeId" value="@size.Id" data-price="@size.Price" checked="@(size.Id == defaultSize?.Id)" />
+                                    <span class="option__box">
+                                        <span class="option__label">@size.LocalizedLabel()</span>
+                                        <span class="option__price">@size.Price.ToString("N0") @L["common.currency"]</span>
+                                    </span>
+                                </label>
+                            }
+                        </div>
+                    </fieldset>
+                }
+                else
+                {
+                    <input type="hidden" name="sizeId" value="" data-price="@product.BasePrice" />
+                }
+
+                @if (product.AllowColorChoice && colors.Count > 0)
+                {
+                    <fieldset class="field">
+                        <legend>@L["product.color"]</legend>
+                        <div class="options options--color">
+                            @foreach (var color in colors)
+                            {
+                                <label class="swatch" title="@color.LocalizedName()">
+                                    <input type="radio" name="color" value="@color.Name" checked="@(color == colors.First())" />
+                                    <span class="swatch__dot" style="--sw:@color.Hex"></span>
+                                    <span class="swatch__name">@color.LocalizedName()</span>
+                                </label>
+                            }
+                        </div>
+                    </fieldset>
+                }
+
+                @if (product.AllowEngraving)
+                {
+                    <div class="field">
+                        <label for="engraving">@L["product.engraving"] <span class="muted">(@L["common.optional"])</span></label>
+                        <input id="engraving" type="text" name="engraving" maxlength="40" placeholder="@L["product.engraving.placeholder"]" />
+                        @if (!string.IsNullOrWhiteSpace(product.LocalizedEngravingHint()))
+                        {
+                            <small class="hint">@product.LocalizedEngravingHint()</small>
+                        }
+                    </div>
+                }
+
+                @if (product.AllowPhotoAddOn)
+                {
+                    <label class="toggle">
+                        <input type="checkbox" name="photoAddOn" value="true" data-addon-toggle />
+                        <span class="toggle__track" aria-hidden="true"></span>
+                        <span class="toggle__label">@L["product.photoAddOn"] <span class="muted">@string.Format(L["product.photoAddOn.price"].Value, product.PhotoAddOnPrice.ToString("N0"))</span></span>
+                    </label>
+                }
+
+                <div class="price-panel">
+                    <div class="price-panel__row">
+                        <span>@L["product.total.estimated"]</span>
+                        <strong data-total>@price.ToString("N0") @L["common.currency"]</strong>
+                    </div>
+                    <div class="price-panel__row price-panel__row--deposit">
+                        <span>@L["product.deposit.label"] @Model.DepositPercent%</span>
+                        <strong data-deposit>@deposit.ToString("N0") @L["common.currency"]</strong>
+                    </div>
+                </div>
+
+                <div class="pdp__actions">
+                    <button class="btn btn--solid btn--lg" type="submit" data-add-btn>
+                        <span>@L["common.addToCart"]</span>
+                    </button>
+                    <a class="btn btn--ghost btn--lg" href="https://wa.me/@Model.WhatsAppNumber?text=@Uri.EscapeDataString(product.LocalizedName())" target="_blank" rel="noopener">@L["contact.whatsapp"]</a>
+                </div>
+                <p class="pdp__note">@L["product.delivery"]</p>
+            </form>
+
+            <div class="specs">
+                @if (!string.IsNullOrWhiteSpace(product.LocalizedDescription()))
+                {
+                    <details open>
+                        <summary>@L["product.description"]</summary>
+                        <p>@product.LocalizedDescription()</p>
+                    </details>
+                }
+                @if (!string.IsNullOrWhiteSpace(product.LocalizedMaterials()))
+                {
+                    <details>
+                        <summary>@L["product.materials"]</summary>
+                        <p>@product.LocalizedMaterials()</p>
+                    </details>
+                }
+                @if (!string.IsNullOrWhiteSpace(product.LocalizedCareNote()))
+                {
+                    <details>
+                        <summary>@L["product.care"]</summary>
+                        <p>@product.LocalizedCareNote()</p>
+                    </details>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (Model.Related.Count > 0)
+{
+    <section class="section">
+        <div class="shell">
+            <header class="section-head reveal">
+                <div>
+                    <h2>@L["product.related"]</h2>
+                </div>
+            </header>
+            <div class="grid grid--shop">
+                @foreach (var related in Model.Related)
+                {
+                    <partial name="_ProductCard" model="related" />
+                }
+            </div>
+        </div>
+    </section>
+}

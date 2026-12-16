@@ -1,0 +1,209 @@
+@model ProductFormViewModel
+@{
+    ViewData["Title"] = Model.Id > 0 ? L["admin.product.edit"].Value : L["admin.product.new"].Value;
+    var sizes = Model.Sizes ?? new List<ProductSize>();
+    var colors = Model.Colors ?? new List<ProductColorOption>();
+}
+
+<form method="post" enctype="multipart/form-data" class="form-grid"
+      asp-area="Admin" asp-controller="Products" asp-action="@(Model.Id > 0 ? "Edit" : "Create")" asp-route-id="@Model.Id">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-main">
+        <div asp-validation-summary="All" class="form-error"></div>
+
+        <section class="panel">
+            <header class="panel__head"><h2>@L["admin.product.name.ar"] / @L["admin.product.name.en"]</h2></header>
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="Name">@L["admin.product.name.ar"]</label>
+                    <input asp-for="Name" dir="rtl" />
+                    <span asp-validation-for="Name" class="field__error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="NameEn">@L["admin.product.name.en"]</label>
+                    <input asp-for="NameEn" dir="ltr" />
+                    <span asp-validation-for="NameEn" class="field__error"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Slug">@L["admin.product.slug"]</label>
+                <input asp-for="Slug" dir="ltr" placeholder="lawhat-almad" />
+                <span class="hint">@L["admin.product.slug"]</span>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="ShortDescription">@L["admin.product.short.ar"]</label>
+                    <textarea asp-for="ShortDescription" rows="2" dir="rtl"></textarea>
+                    <span asp-validation-for="ShortDescription" class="field__error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="ShortDescriptionEn">@L["admin.product.short.en"]</label>
+                    <textarea asp-for="ShortDescriptionEn" rows="2" dir="ltr"></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="Description">@L["admin.product.desc.ar"]</label>
+                    <textarea asp-for="Description" rows="5" dir="rtl"></textarea>
+                </div>
+                <div class="field">
+                    <label asp-for="DescriptionEn">@L["admin.product.desc.en"]</label>
+                    <textarea asp-for="DescriptionEn" rows="5" dir="ltr"></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="Materials">@L["admin.product.materials.ar"]</label>
+                    <textarea asp-for="Materials" rows="2" dir="rtl"></textarea>
+                </div>
+                <div class="field">
+                    <label asp-for="MaterialsEn">@L["admin.product.materials.en"]</label>
+                    <textarea asp-for="MaterialsEn" rows="2" dir="ltr"></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label asp-for="CareNote">@L["admin.product.care.ar"]</label>
+                    <textarea asp-for="CareNote" rows="2" dir="rtl"></textarea>
+                </div>
+                <div class="field">
+                    <label asp-for="CareNoteEn">@L["admin.product.care.en"]</label>
+                    <textarea asp-for="CareNoteEn" rows="2" dir="ltr"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <header class="panel__head"><h2>@L["admin.product.sizes"]</h2></header>
+            <div class="repeat" data-repeat="size">
+                <div class="repeat__rows">
+                    @for (var i = 0; i < sizes.Count; i++)
+                    {
+                        <div class="repeat__row">
+                            <input type="hidden" name="Sizes[@i].Id" value="@sizes[i].Id" />
+                            <input name="Sizes[@i].Label" value="@sizes[i].Label" placeholder="@L["admin.product.size.ar"]" dir="rtl" />
+                            <input name="Sizes[@i].LabelEn" value="@sizes[i].LabelEn" placeholder="@L["admin.product.size.en"]" dir="ltr" />
+                            <input name="Sizes[@i].Price" value="@sizes[i].Price" type="number" step="1" min="0" placeholder="@L["admin.product.size.price"]" />
+                            <label class="mini-check">
+                                <input type="checkbox" name="Sizes[@i].IsDefault" value="true" @(sizes[i].IsDefault ? "checked" : "") />
+                                <span>★</span>
+                            </label>
+                            <button type="button" class="btn btn--tiny btn--danger" data-remove-row>×</button>
+                        </div>
+                    }
+                </div>
+                <template data-template>
+                    <div class="repeat__row">
+                        <input name="Sizes[__i__].Label" placeholder="@L["admin.product.size.ar"]" dir="rtl" />
+                        <input name="Sizes[__i__].LabelEn" placeholder="@L["admin.product.size.en"]" dir="ltr" />
+                        <input name="Sizes[__i__].Price" type="number" step="1" min="0" placeholder="@L["admin.product.size.price"]" />
+                        <label class="mini-check"><input type="checkbox" name="Sizes[__i__].IsDefault" value="true" /><span>★</span></label>
+                        <button type="button" class="btn btn--tiny btn--danger" data-remove-row>×</button>
+                    </div>
+                </template>
+                <button type="button" class="btn btn--tiny" data-add-row>+ @L["admin.product.addSize"]</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <header class="panel__head"><h2>@L["admin.product.colors"]</h2></header>
+            <div class="repeat" data-repeat="color">
+                <div class="repeat__rows">
+                    @for (var i = 0; i < colors.Count; i++)
+                    {
+                        <div class="repeat__row">
+                            <input name="Colors[@i].Name" value="@colors[i].Name" placeholder="@L["admin.product.color.ar"]" dir="rtl" />
+                            <input name="Colors[@i].NameEn" value="@colors[i].NameEn" placeholder="@L["admin.product.color.en"]" dir="ltr" />
+                            <input name="Colors[@i].Hex" value="@colors[i].Hex" type="color" class="color-input" />
+                            <button type="button" class="btn btn--tiny btn--danger" data-remove-row>×</button>
+                        </div>
+                    }
+                </div>
+                <template data-template>
+                    <div class="repeat__row">
+                        <input name="Colors[__i__].Name" placeholder="@L["admin.product.color.ar"]" dir="rtl" />
+                        <input name="Colors[__i__].NameEn" placeholder="@L["admin.product.color.en"]" dir="ltr" />
+                        <input name="Colors[__i__].Hex" value="#087E8B" type="color" class="color-input" />
+                        <button type="button" class="btn btn--tiny btn--danger" data-remove-row>×</button>
+                    </div>
+                </template>
+                <button type="button" class="btn btn--tiny" data-add-row>+ @L["admin.product.addColor"]</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <header class="panel__head"><h2>@L["admin.product.images"]</h2></header>
+            <p class="hint">@L["admin.product.images.hint"]</p>
+            <div class="field">
+                <input type="file" name="NewImages" accept="image/*" multiple data-image-input />
+                <div class="preview" data-preview hidden></div>
+                <p class="preview__error" data-preview-error hidden></p>
+            </div>
+
+            @if (Model.Images.Count > 0)
+            {
+                <h3 class="mini-title">@L["admin.product.images.current"]</h3>
+                <div class="image-grid">
+                    @foreach (var image in Model.Images)
+                    {
+                        <figure>
+                            <img src="@image.Url" alt="" />
+                            <span class="muted mono">#@(image.SortOrder + 1)</span>
+                            <div class="actions">
+                                <button class="btn btn--tiny" type="submit" name="ImageAction" value="up:@image.Id" formnovalidate title="up">↑</button>
+                                <button class="btn btn--tiny" type="submit" name="ImageAction" value="down:@image.Id" formnovalidate title="down">↓</button>
+                                <button class="btn btn--tiny btn--danger" type="submit" name="ImageAction" value="delete:@image.Id" formnovalidate>@L["admin.product.images.delete"]</button>
+                            </div>
+                        </figure>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+
+    <aside class="form-side">
+        <section class="panel">
+            <header class="panel__head"><h2>@L["admin.product.category"]</h2></header>
+            <div class="field">
+                <select asp-for="CategoryId">
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id">@category.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="CategoryId" class="field__error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="BasePrice">@L["admin.product.basePrice"]</label>
+                <input asp-for="BasePrice" type="number" step="1" min="0" />
+                <span class="hint">@L["admin.product.basePrice"]</span>
+            </div>
+            <div class="field">
+                <label asp-for="SortOrder">@L["admin.product.sort"]</label>
+                <input asp-for="SortOrder" type="number" step="1" />
+            </div>
+            <label class="check"><input asp-for="IsPublished" /><span>@L["admin.product.published"]</span></label>
+            <label class="check"><input asp-for="IsFeatured" /><span>@L["admin.product.featured"]</span></label>
+            <label class="check"><input asp-for="AllowColorChoice" /><span>@L["admin.product.colorChoice"]</span></label>
+            <label class="check"><input asp-for="AllowEngraving" /><span>@L["admin.product.engraving"]</span></label>
+            <label class="check"><input asp-for="AllowPhotoAddOn" /><span>@L["admin.product.photoAddOn"]</span></label>
+            <div class="field">
+                <label asp-for="PhotoAddOnPrice">@L["admin.product.photoPrice"]</label>
+                <input asp-for="PhotoAddOnPrice" type="number" step="1" min="0" />
+            </div>
+            <div class="field">
+                <label asp-for="EngravingHint">@L["admin.product.engravingHint"] (AR)</label>
+                <input asp-for="EngravingHint" dir="rtl" />
+            </div>
+            <div class="field">
+                <label asp-for="EngravingHintEn">@L["admin.product.engravingHint"] (EN)</label>
+                <input asp-for="EngravingHintEn" dir="ltr" />
+            </div>
+        </section>
+
+        <button class="btn btn--solid btn--block btn--lg" type="submit">@L["admin.product.save"]</button>
+        <a class="btn btn--block" asp-area="Admin" asp-controller="Products" asp-action="Index">@L["common.cancel"]</a>
+    </aside>
+</form>

@@ -1,0 +1,54 @@
+@model SettingsPageViewModel
+@{
+    ViewData["Title"] = L["admin.settings.title"].Value;
+    var groups = Model.Rows.GroupBy(r => r.Group).ToList();
+    string GroupLabel(string key) => key switch
+    {
+        "brand" => L["admin.settings.brand"].Value,
+        "contact" => L["admin.settings.contact"].Value,
+        "social" => L["admin.settings.social"].Value,
+        "order" => L["admin.settings.order"].Value,
+        "design" => L["admin.settings.design"].Value,
+        _ => key
+    };
+}
+
+<form method="post" asp-area="Admin" asp-controller="Settings" asp-action="Index">
+    @Html.AntiForgeryToken()
+    <p class="muted">@L["admin.settings.hint"]</p>
+    <div class="settings-grid">
+        @foreach (var group in groups)
+        {
+            <section class="panel">
+                <header class="panel__head"><h2>@GroupLabel(group.Key)</h2></header>
+                @foreach (var row in group.OrderBy(r => r.SortOrder))
+                {
+                    var value = Model.Values.TryGetValue(row.Key, out var v) ? v : row.Value;
+                    <div class="field">
+                        <label for="s-@row.Key">@(row.Label ?? row.Key)</label>
+                        @if (row.InputType == "bool")
+                        {
+                            <input type="hidden" name="s:@row.Key" value="false" />
+                            <label class="check">
+                                <input type="checkbox" name="s:@row.Key" value="true" checked="@(value == "true")" />
+                                <span>@row.Key</span>
+                            </label>
+                        }
+                        else if (row.InputType == "textarea")
+                        {
+                            <textarea id="s-@row.Key" name="s:@row.Key" rows="3">@value</textarea>
+                        }
+                        else
+                        {
+                            <input id="s-@row.Key" name="s:@row.Key" value="@value" type="@(row.InputType == "number" ? "number" : "text")" />
+                        }
+                        <span class="hint mono">@row.Key</span>
+                    </div>
+                }
+            </section>
+        }
+    </div>
+    <div class="sticky-actions">
+        <button class="btn btn--solid btn--lg" type="submit">@L["admin.settings.save"]</button>
+    </div>
+</form>
